@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study: dense, clear, calm; the working parts first
-   IDEA a statistician's weather chart: one navy field, results coded by a cold-to-hot scale (azul = no rechazo, rojo = rechazo)
-   PICTURE the decision machine "¿qué función de R uso?" drawn large at the top; a live boxplot and a live t-curve below
-   COLOUR navy #0b1433 ground in both themes; scale #3b4fd8 · #4fc1c6 · #f7e463 · #e8452c
+/* VOICE everyday study: calm, airy, easy to read for hours; the working parts first
+   IDEA a clean exam notebook: white paper, one blue ink, a teal pen for results, red only for "rechazo"
+   PICTURE the decision machine "¿qué función de R uso?" at the top; a live boxplot and a live t-curve below
+   COLOUR white ground, soft grey-blue bands; blue #3b4fd8, teal #138a85, amber #a15c00 for labels, red #d23f22
    TYPE Red Hat Display 800 + Red Hat Text, Red Hat Mono for R
    LAYOUT laptop: title row, then decisor (choices left 40 %, result right); phone: title, result, choices stacked */
-:root{color-scheme:dark;--bg:#0b1433;--pan:#131f4a;--pan2:#1a2860;--ink:#eef1ff;--mut:#aab4dc;--line:#2a3a78;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f5f7fb;--pan:#ffffff;--pan2:#eef1f8;--ink:#1d2235;--mut:#5d6480;--line:#e2e6ef;--blue:#3b4fd8;--teal:#138a85;--yel:#a15c00;--acc:#3b4fd8;--red:#d23f22;--soft:#f7f8fc}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
@@ -21,10 +21,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text
 h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 h2{font-size:clamp(28px,4vw,40px);text-wrap:balance}
 a{color:var(--teal)}
-pre{overflow-x:auto;background:#060c22;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;font:14px/1.5 "Red Hat Mono",ui-monospace,monospace;color:#f3f0c8}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;font:14px/1.55 "Red Hat Mono",ui-monospace,monospace;color:#1d2235}
 code{font-family:"Red Hat Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 pre code{background:none;padding:0;color:inherit;font-size:inherit}
-p code,li code,td code{background:#060c22;color:var(--yel);padding:1px 5px;border-radius:4px;font-size:.92em}
+p code,li code,td code{background:var(--pan2);color:#8a3b12;padding:1px 5px;border-radius:4px;font-size:.92em}
 li pre code,td pre code,p pre code{background:none;padding:0;color:inherit;font-size:inherit}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -44,7 +44,7 @@ th{color:var(--mut);font-weight:500}
 <body>
 
 <style>
-.top{background:linear-gradient(180deg,#0e1a45,var(--bg))}
+.top{background:var(--bg2)}
 .ttl{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:22px}
 .ttl h1{font-size:clamp(34px,5vw,52px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -56,17 +56,17 @@ th{color:var(--mut);font-weight:500}
 .grp p{margin:0 0 6px;color:var(--mut);font-size:14px}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opt{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500}
-.opt[aria-pressed=true]{background:var(--blue);border-color:#6f7ff0}
-.dr{padding:20px 22px;background:linear-gradient(135deg,#17245a,#0f1a44);display:grid;gap:12px;align-content:start}
+.opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.dr{padding:20px 22px;background:var(--soft);display:grid;gap:12px;align-content:start}
 .route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mut)}
-.route span{background:#0a1336;border:1px solid var(--line);padding:3px 10px;border-radius:999px;color:var(--ink)}
+.route span{background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:999px;color:var(--ink)}
 .route i{font-style:normal;color:var(--teal)}
 .dr h3{font-size:clamp(24px,3vw,32px);color:var(--yel)}
 .dr pre{font-size:15px;margin:0}
 .kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px}
 .kv dt{color:var(--mut)}
 .kv dd{margin:0}
-.tip{border-left:3px solid var(--teal);padding:6px 12px;background:#0a1336;border-radius:0 8px 8px 0;font-size:15px;margin:0}
+.tip{border-left:3px solid var(--teal);padding:8px 12px;background:#eef7f6;border-radius:0 8px 8px 0;font-size:15px;margin:0}
 @media(max-width:760px){.dec{grid-template-columns:minmax(0,1fr)}.dq{border-right:0;border-top:1px solid var(--line);order:2}.dr{order:1}}
 </style>
 <header class="band top" id="inicio">
@@ -74,9 +74,9 @@ th{color:var(--mut);font-weight:500}
   <div class="ttl">
    <div>
     <h1>Mates IV · parcial final</h1>
-    <p class="lead">Todo lo que ha dado el profesor en una página: teoría, R, los boletines resueltos con sus ficheros y tres simulacros. El examen serán 5 problemas sacados de los boletines y se puede usar RStudio.</p>
+    <p class="lead">Todo lo que ha dado el profesor en una página: teoría de los Temas 4, 6 y 7, R, los boletines resueltos con sus ficheros y un generador de exámenes ilimitados. El examen serán 5 problemas sacados de los boletines y se puede usar RStudio.</p>
    </div>
-   <div class="chips"><span class="chip"><b>Tema 4</b> Estadística descriptiva</span><span class="chip"><b>Tema 6</b> Intervalos y contrastes</span><span class="chip"><b>R</b> t.test · var.test · prop.test</span></div>
+   <div class="chips"><span class="chip"><b>Tema 4</b> Estadística descriptiva</span><span class="chip"><b>Tema 6</b> Intervalos de confianza</span><span class="chip"><b>Tema 7</b> Contrastes de hipótesis</span><span class="chip"><b>R</b> t.test · var.test · prop.test</span></div>
   </div>
   <div class="dec" aria-label="Elegir la función de R">
    <h2 class="dh">¿Qué función de R uso? Elige y te da el código</h2>
@@ -94,12 +94,12 @@ th{color:var(--mut);font-weight:500}
 </header>
 
 <style>
-nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:rgba(11,20,51,.95);border-block:1px solid var(--line);white-space:nowrap}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:rgba(255,255,255,.96);border-block:1px solid var(--line);white-space:nowrap}
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
 nav a:hover{background:var(--pan2)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}}
 </style>
-<nav class="scroll" aria-label="Secciones"><a href="#generador">Generador de exámenes</a><a href="#metodo">Método</a><a href="#responder">Cómo responder</a><a href="#tema4">Tema 4</a><a href="#tema6">Tema 6</a><a href="#calculadora">Calculadora</a><a href="#chuleta">Chuleta R</a><a href="#resueltos">Resueltos</a><a href="#simulacros">Simulacros</a><a href="#aleatorio">Examen aleatorio</a><a href="#tarjetas">Tarjetas</a><a href="#teoria">Teoría</a></nav>
+<nav class="scroll" aria-label="Secciones"><a href="#generador">Generador de exámenes</a><a href="#metodo">Método</a><a href="#responder">Cómo responder</a><a href="#tema4">Tema 4</a><a href="#tabla">Tabla del profesor</a><a href="#tema6">Tema 6</a><a href="#tema7">Tema 7</a><a href="#calculadora">Calculadora</a><a href="#chuleta">Chuleta R</a><a href="#resueltos">Resueltos</a><a href="#simulacros">Simulacros</a><a href="#aleatorio">Examen aleatorio</a><a href="#tarjetas">Tarjetas</a><a href="#teoria">Teoría</a></nav>
 
 <style>
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -119,18 +119,18 @@ nav a:hover{background:var(--pan2)}
    <a href="#calculadora" style="--c:var(--yel)"><b>Calculadora sin fichero</b><span>Con x̄, S o σ y n: estadístico, p-valor, IC y conclusión redactada.</span></a>
    <a href="#resueltos" style="--c:var(--teal)"><b>Tu progreso</b><span>Marca cada ejercicio como «Lo domino» o «Repasar» y filtra lo que te falta.</span></a>
    <a href="#aleatorio" style="--c:var(--blue)"><b>Examen aleatorio</b><span>5 problemas al azar, uno de cada tipo, con reloj y nota sobre 10.</span></a>
-   <a href="#tarjetas" style="--c:#f39a4a"><b>Tarjetas de memoria</b><span>34 tarjetas de teoría y R; las que fallas vuelven antes.</span></a>
+   <a href="#tarjetas" style="--c:#e08a3c"><b>Tarjetas de memoria</b><span>34 tarjetas de teoría y R; las que fallas vuelven antes.</span></a>
   </div>
  </div>
 </section>
 
 <style>
-.gen{background:linear-gradient(180deg,#132058,#0e1940)}
+.gen{background:#eef2ff}
 .gbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:18px 0 14px}
 .gctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gctl input{width:8.5em;min-height:44px;font:16px "Red Hat Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-transform:uppercase}
 .gctl select{min-height:44px;font:16px "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.gprim{background:var(--yel)!important;color:#0b1433!important;border-color:var(--yel)!important;font-weight:700}
+.gprim{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;font-weight:700}
 .ghead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin:0 0 12px}
 .gcode{font:700 20px "Red Hat Mono",monospace;color:var(--yel)}
 .gex{display:grid;gap:14px}
@@ -141,11 +141,11 @@ nav a:hover{background:var(--pan2)}
 <section class="band gen" id="generador">
  <div class="wrap">
   <h2>Generador de exámenes</h2>
-  <p class="lead">Como hará el profesor: problemas sacados de los boletines y las prácticas, sobre sus mismos ficheros o con los contextos de clase, cambiando valores, α, nivel de confianza y el sentido del contraste. Cada examen trae 1 problema de descriptiva (Tema 4) y 4 de intervalos y contrastes. Las soluciones se calculan aquí mismo igual que en R. Hay exámenes ilimitados, y cada uno tiene un código para repetirlo.</p>
+  <p class="lead">Como hará el profesor: problemas sacados de los boletines y las prácticas, sobre sus mismos ficheros o con los contextos de clase, cambiando valores, α, nivel de confianza y el sentido del contraste. Cada examen trae 1 problema de descriptiva (Tema 4) y 4 de intervalos (Tema 6) y contrastes (Tema 7), como ha dicho el profesor. Las soluciones se calculan aquí mismo igual que en R. Hay exámenes ilimitados, y cada uno tiene un código para repetirlo.</p>
   <div class="gbar">
    <div class="gctl">
     <button class="opt gprim" id="gnew">Nuevo examen</button>
-    <select id="gmode" aria-label="Tipo de examen"><option value="E">Examen (1 Tema 4 + 4 Tema 6)</option><option value="C">Solo intervalos y contrastes (5)</option><option value="D">Solo descriptiva (3)</option></select>
+    <select id="gmode" aria-label="Tipo de examen"><option value="E">Examen (1 Tema 4 + 4 Temas 6 y 7)</option><option value="C">Solo intervalos y contrastes (5)</option><option value="D">Solo descriptiva (3)</option></select>
     <input id="gcin" aria-label="Código de examen" placeholder="Código"><button class="opt" id="gload">Cargar</button>
    </div>
    <div class="clock"><span class="big" id="gclk">00:00</span><button class="opt" id="ggo">Empezar</button><button class="opt" id="gcopy">Copiar enunciados</button></div>
@@ -160,7 +160,7 @@ nav a:hover{background:var(--pan2)}
 <style>
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 28px;counter-reset:s}
 .st{position:relative;padding:18px 16px 16px;border-top:4px solid var(--c)}
-.st::before{counter-increment:s;content:counter(s);position:absolute;top:-17px;left:12px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#0b1433;font:800 16px/30px "Red Hat Display",system-ui,sans-serif;text-align:center}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:-17px;left:12px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font:800 16px/30px "Red Hat Display",system-ui,sans-serif;text-align:center}
 .st h3{font-size:18px;margin:6px 0 6px}
 .st p{margin:0;font-size:15px;color:var(--mut)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -180,7 +180,7 @@ nav a:hover{background:var(--pan2)}
    <div class="st" style="--c:var(--blue)"><h3>Define la variable</h3><p>X = … (con unidades). ¿Normal? ¿n ≥ 30? ¿Una o dos poblaciones? ¿Pareadas?</p></div>
    <div class="st" style="--c:var(--teal)"><h3>Plantea H0 y H1</h3><p>Lo que lleva el igual (=, ≤, ≥) va en H0. Lo que no (≠, &lt;, &gt;) va en H1.</p></div>
    <div class="st" style="--c:var(--yel)"><h3>Elige la función</h3><p>Con dos medias independientes, primero <code>var.test</code> para decidir <code>var.equal</code>.</p></div>
-   <div class="st" style="--c:#f39a4a"><h3>Lee la salida</h3><p>p-value, el intervalo y las medias. El estadístico es t, F o X-squared.</p></div>
+   <div class="st" style="--c:#e08a3c"><h3>Lee la salida</h3><p>p-value, el intervalo y las medias. El estadístico es t, F o X-squared.</p></div>
    <div class="st" style="--c:var(--red)"><h3>Concluye</h3><p>p ≤ α → rechazo H0 y acepto H1. p &gt; α → no hay evidencias para rechazar H0.</p></div>
   </div>
   <div class="two">
@@ -201,14 +201,14 @@ nav a:hover{background:var(--pan2)}
    <div class="out">
     <h3>Cómo leer la salida de R</h3>
 <pre>        One Sample t-test
-data:  Nivel_ozono                       <span style="color:#aab4dc"># variable analizada</span>
-t = <mark>2.5421</mark>, df = 190, p-value = <mark>0.01182</mark>  <span style="color:#aab4dc"># estadístico, g.l., p-valor</span>
-alternative hypothesis: true mean is not equal to 30   <span style="color:#aab4dc"># H1</span>
+data:  Nivel_ozono                       <span style="color:#8a91ad"># variable analizada</span>
+t = <mark>2.5421</mark>, df = 190, p-value = <mark>0.01182</mark>  <span style="color:#8a91ad"># estadístico, g.l., p-valor</span>
+alternative hypothesis: true mean is not equal to 30   <span style="color:#8a91ad"># H1</span>
 95 percent confidence interval:
- <mark>30.43765 33.46916</mark>                       <span style="color:#aab4dc"># IC para μ</span>
+ <mark>30.43765 33.46916</mark>                       <span style="color:#8a91ad"># IC para μ</span>
 sample estimates:
 mean of x
-  31.9534                                <span style="color:#aab4dc"># media muestral</span></pre>
+  31.9534                                <span style="color:#8a91ad"># media muestral</span></pre>
     <p class="note">Ejemplo de clase (ozono.csv, μ0 = 30). p = 0.01182 &lt; 0.05 → se rechaza H0: el nivel medio no es óptimo. También <code>test1$p.value</code> y <code>test1$conf.int</code>.</p>
     <p class="tip">Con un contraste unilateral, R da un IC unilateral: con <code>"greater"</code> sale [L, Inf); con <code>"less"</code>, (−Inf, U]. Si piden un IC bilateral, repite sin <code>alternative</code>.</p>
    </div>
@@ -218,18 +218,18 @@ mean of x
 
 <style>
 .resp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:22px;align-items:start}
-.paper{background:#f6f4ec;color:#1b1f33;border-radius:12px;padding:22px 24px;box-shadow:0 0 0 1px #2a3a78}
-.paper h3{font-size:19px;margin-bottom:6px;color:#0b1433}
+.paper{background:#fffdf7;color:#1d2235;border-radius:12px;padding:22px 24px;box-shadow:0 0 0 1px var(--line)}
+.paper h3{font-size:19px;margin-bottom:6px;color:#1d2235}
 .paper ol{margin:0;padding-left:20px}
 .paper li{margin:10px 0}
-.paper li b{color:#0b1433}
-.paper pre{background:#0b1433;margin:6px 0}
+.paper li b{color:#1d2235}
+.paper pre{margin:6px 0}
 .paper .pts{float:right;font-size:13px;color:#5a6185;font-weight:500}
 .chk{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
 .chk h3{font-size:20px;margin-bottom:6px}
 .chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
 .chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--teal)}
-.chk .bar,.prog .bar{height:10px;border-radius:99px;background:#0a1336;overflow:hidden;margin:10px 0 4px}
+.chk .bar,.prog .bar{height:10px;border-radius:99px;background:var(--pan2);overflow:hidden;margin:10px 0 4px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--yel));transition:width .3s}
 @media(max-width:860px){.resp{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -268,7 +268,7 @@ mean of x
 </section>
 
 <style>
-.alt{background:#0e1940}
+.alt{background:var(--bg2)}
 .t4{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;margin-top:22px;align-items:start}
 .fig{position:relative;min-height:230px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -327,7 +327,16 @@ svg text{font:13px "Red Hat Text",sans-serif;fill:var(--ink);paint-order:stroke;
 <style>
 .ftab{margin-top:18px}
 .ftab table td:first-child{width:28%}
-.ftab h3{font-size:22px;margin:30px 0 10px;color:var(--yel)}
+.ftab h3{font-size:22px;margin:30px 0 10px;color:var(--acc)}
+.sub{font-size:22px;margin:30px 0 8px;color:var(--acc)}
+.ptab td:nth-child(5) a{font-weight:700;color:var(--blue);text-decoration:none;padding:2px}
+.ptab .grp td{background:var(--pan2);font-weight:700;color:var(--ink)}
+.ptab td:first-child{white-space:nowrap}
+.fnote{padding-left:18px;margin:8px 0 18px}
+@media(max-width:600px){.ptab .grp td{padding:6px 4px}.ptab .grp td::before{content:none}.ptab tr:not(.grp) td{display:block;position:relative;padding-left:7.6em}.ptab tr:not(.grp) td::before{position:absolute;left:0;width:7em;font-size:13px}.ptab td:first-child{white-space:normal}}
+
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.c3{grid-template-columns:minmax(0,1fr)}}
 .mj{overflow-x:auto;overflow-y:hidden}
 .pv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start;margin-top:12px}
 .ctl{display:grid;gap:14px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
@@ -340,21 +349,24 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 </style>
 <section class="band alt" id="tema6">
  <div class="wrap">
-  <h2>Tema 6 · Intervalos de confianza y contrastes</h2>
-  <p class="lead">Fórmulas tal como vienen en las diapositivas. En R casi nunca hacen falta (las funciones dan IC y p-valor a la vez), pero sí cuando el problema no trae fichero: solo x̄, S o σ y n.</p>
-
-  <h3 style="font-size:22px;margin:26px 0 6px;color:var(--yel)">El p-valor es un área</h3>
-  <div class="pv">
-   <div class="fig" id="tcurve" style="min-height:280px"><svg role="img" aria-label="Distribución t con el p-valor sombreado"></svg></div>
-   <div class="ctl">
-    <div><label>Hipótesis alternativa</label><div class="opts" id="altb"><button class="opt" data-v="two.sided" aria-pressed="false">≠ two.sided</button><button class="opt" data-v="greater" aria-pressed="false">&gt; greater</button><button class="opt" data-v="less" aria-pressed="true">&lt; less</button></div></div>
-    <div><label for="t0">Estadístico T0 = <b id="t0v"></b></label><input id="t0" type="range" min="-4" max="4" step="0.01" value="-2.78"></div>
-    <div><label for="gl">Grados de libertad = <b id="glv"></b></label><input id="gl" type="range" min="2" max="60" step="1" value="14"></div>
-    <div><span class="big" id="pval"></span><p class="dec2" id="pdec"></p></div>
-    <p class="note" style="margin:0">Empieza con el somnífero (Práctica R, ej. 4: t = −2.778, df = 14, «less», p = 0.007404). La zona roja es la región crítica para α = 0.05.</p>
-   </div>
+  <h2>Tema 6 · Intervalos de confianza</h2>
+  <p class="lead">Fórmulas tal como vienen en las diapositivas. En R casi nunca hacen falta (las funciones dan el intervalo directamente), pero sí cuando el problema no trae fichero: solo x̄, S o σ y n.</p>
+  <h3 class="sub" id="tabla">Tabla del profesor: ¿qué distribución y qué comando de R?</h3>
+  <p class="note" style="margin:0 0 10px">La tabla que dio en clase. Pulsa un número del Boletín 6 para ir al ejercicio resuelto.</p>
+  <div class="scroll"><table class="stack ptab">
+   <thead><tr><th>Parámetro</th><th>Condición</th><th>Distribución</th><th>Comando R</th><th>Boletín 6</th><th>Diapositivas</th></tr></thead>
+   <tbody><tr class="grp"><td colspan="6">Una población</td></tr><tr><td>Media μ</td><td>σ <b>conocida</b></td><td>Z</td><td>— (a mano: <code>qnorm</code>, <code>pnorm</code>)</td><td><a class="jump" href="#ej-b6-7">7</a>, <a class="jump" href="#ej-b6-8">8</a></td><td>Ip12, Ip38</td></tr><tr><td>Media μ</td><td>σ descon., n &lt; 30, normal</td><td>t<sub>n−1</sub></td><td><code>t.test(x, mu=)</code></td><td>—</td><td>Ip15, Ip53, Ip57</td></tr><tr><td>Media μ</td><td>σ descon., n ≥ 30</td><td>Z (aprox.)</td><td><code>t.test(x, mu=)</code></td><td>—</td><td>Ip50, IIp3 †</td></tr><tr><td>Varianza σ²</td><td>población normal</td><td>χ²<sub>n−1</sub></td><td><code>sigma.test(x, sigmasq=)</code> *</td><td><a class="jump" href="#ej-b6-4">4</a></td><td>IIp9</td></tr><tr><td>Proporción p</td><td>n grande</td><td>Z (aprox.)</td><td><code>prop.test(x, n, p=)</code></td><td><a class="jump" href="#ej-b6-5">5</a>, <a class="jump" href="#ej-b6-14">14</a>, <a class="jump" href="#ej-b6-15">15</a></td><td>IIp29, IIp36</td></tr>
+   <tr class="grp"><td colspan="6">Dos poblaciones</td></tr><tr><td>μ1 − μ2 indep.</td><td>σ conocidas</td><td>Z</td><td>— (a mano)</td><td>—</td><td>Ip23</td></tr><tr><td>μ1 − μ2 indep.</td><td>σ descon. <b>iguales</b>, n &lt; 30</td><td>t<sub>n1+n2−2</sub></td><td><code>t.test(x, y, var.equal=TRUE)</code></td><td><a class="jump" href="#ej-b6-1">1</a>, <a class="jump" href="#ej-b6-6">6</a>, <a class="jump" href="#ej-b6-9">9b</a>, <a class="jump" href="#ej-b6-10">10</a>, <a class="jump" href="#ej-b6-11">11b</a></td><td>IIp15</td></tr><tr><td>μ1 − μ2 indep.</td><td>σ descon. <b>distintas</b></td><td>t de Welch</td><td><code>t.test(x, y, var.equal=FALSE)</code></td><td>—</td><td>—</td></tr><tr><td>μ1 − μ2 indep.</td><td>n1, n2 ≥ 30</td><td>Z (aprox.)</td><td><code>t.test(x, y)</code></td><td>—</td><td>Ip26</td></tr><tr><td>μD <b>pareadas</b></td><td>normal</td><td>t<sub>n−1</sub></td><td><code>t.test(x, y, paired=TRUE)</code></td><td><a class="jump" href="#ej-b6-2">2</a>, <a class="jump" href="#ej-b6-3">3</a>, <a class="jump" href="#ej-b6-12">12</a>, <a class="jump" href="#ej-b6-13">13</a></td><td>Ip20, IIp22</td></tr><tr><td>σ1²/σ2²</td><td>poblaciones normales</td><td>F<sub>n1−1, n2−1</sub></td><td><code>var.test(x, y)</code></td><td><a class="jump" href="#ej-b6-9">9a</a>, <a class="jump" href="#ej-b6-11">11a</a></td><td>Ip27, IIp19, IIp24</td></tr><tr><td>p1 − p2</td><td>n grandes</td><td>Z (aprox.)</td><td><code>prop.test(c(x1,x2), c(n1,n2))</code></td><td><a class="jump" href="#ej-b6-16">16</a>, <a class="jump" href="#ej-b6-17">17</a></td><td>IIp34, IIp38</td></tr></tbody></table></div>
+  <ul class="note fnote">
+   <li><b>Ip n</b> = Parte I, página n del PDF. <b>IIp n</b> = Parte II, página n. Se indica la primera página de cada ejemplo.</li>
+   <li>* <code>sigma.test</code> requiere <code>library(TeachingDemos)</code>. No es <code>chisq.test</code>, que sirve para bondad de ajuste y tablas de contingencia.</li>
+   <li>† Ambos ejemplos tienen n ≥ 30 (36 y 191) pero se resuelven con la t: <code>t.test</code> usa siempre la t, y con esos tamaños coincide con Z.</li>
+  </ul>
+  <div class="cards c3">
+   <div class="tc"><h3>Qué significa</h3><ul><li>De cada 100 intervalos hechos con muestras distintas, unos 100(1 − α) contienen el parámetro.</li><li>No es «μ está aquí con probabilidad 0.95»: μ es fijo.</li></ul></div>
+   <div class="tc"><h3>Amplitud</h3><ul><li>Más confianza → intervalo más ancho (menos preciso).</li><li>Más tamaño n → intervalo más estrecho.</li></ul></div>
+   <div class="tc"><h3>Normalidad</h3><ul><li>Media con n ≥ 30: cualquier población.</li><li>Media con n &lt; 30 y varianzas: hace falta normalidad.</li></ul></div>
   </div>
-
   <div class="ftab">
    <h3>Intervalos para una población</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>Caso</th><th>Intervalo de confianza al 100(1 − α) %</th><th>R</th></tr></thead><tbody>
@@ -378,17 +390,45 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
    </tbody></table></div>
    <p class="tip" style="margin-top:12px">0 ∈ IC de μ1 − μ2 → asumimos μ1 = μ2. 1 ∈ IC de σ1²/σ2² → asumimos varianzas iguales. Las conclusiones valen para ese nivel de confianza y esa muestra.</p>
 
-   <h3>Contrastes: estadístico y p-valor</h3>
+   <div class="two" style="margin-top:18px">
+    <div class="tc"><h3>Puntos críticos (dejan α a la derecha)</h3><ul><li>\(t_{0.25,10}\): <code>qt(0.25, df = 10, lower.tail = FALSE)</code> = 0.6998</li><li>\(\chi^2_{0.9312,10}\): <code>qchisq(0.9312, df = 10, lower.tail = FALSE)</code> = 4.33066</li><li>\(f_{0.35,12,6}\): <code>qf(0.35, 12, 6, lower.tail = FALSE)</code> = 1.412935</li><li>Al revés, el α de \(t_{\alpha,13}=1.21\): <code>pt(1.21, 13, lower.tail = FALSE)</code> = 0.1239</li><li>\(z_\alpha=-0.873\): <code>pnorm(-0.873, lower.tail = FALSE)</code> = 0.8087</li></ul></div>
+    <div class="tc"><h3>Intervalos con R</h3><ul><li>Media: <code>t.test(x, conf.level = 0.9)$conf.int</code></li><li>Varianza: <code>sigma.test(x)$conf.int</code> (TeachingDemos)</li><li>Cociente: <code>var.test(x, y)$conf.int</code></li><li>Proporción: <code>prop.test(x, n)$conf.int</code></li><li>Con <code>alternative</code> sale un IC unilateral; si piden bilateral, no lo pongas.</li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tema7">
+ <div class="wrap">
+  <h2>Tema 7 · Contrastes de hipótesis</h2>
+  <p class="lead">El bloque con más peso del examen. Cada problema pide casi siempre lo mismo: plantear H0 y H1, dar el estadístico y el p-valor, y concluir. El paso a paso y la traducción del enunciado a <code>alternative</code> están en <a href="#metodo">Método</a>; qué comando usar en cada caso, en la <a href="#tabla">tabla del profesor</a>.</p>
+  <div class="two" style="margin-top:18px">
+   <div class="tc"><h3>Hipótesis y decisión</h3><ul><li>H0 lleva el igual (=, ≤, ≥); H1 no (≠, &lt;, &gt;).</li><li><b>p-valor ≤ α → se rechaza H0</b>: hay evidencias de H1.</li><li><b>p-valor &gt; α → no se rechaza H0</b>: no hay evidencias suficientes.</li><li>p-valor: el α más pequeño con el que se rechaza H0.</li></ul></div>
+   <div class="tc"><h3>Errores</h3><ul><li>Tipo I: rechazar H0 siendo cierta. Probabilidad α = nivel de significación.</li><li>Tipo II: aceptar H0 siendo falsa. Probabilidad β.</li><li>Rechazar H0 es una conclusión fiable (α controlado, resultado significativo). Aceptar H0 no lo es (β no controlado).</li></ul></div>
+  </div>
+  <h3 class="sub">El p-valor es un área</h3>
+  <div class="pv">
+   <div class="fig" id="tcurve" style="min-height:280px"><svg role="img" aria-label="Distribución t con el p-valor sombreado"></svg></div>
+   <div class="ctl">
+    <div><label>Hipótesis alternativa</label><div class="opts" id="altb"><button class="opt" data-v="two.sided" aria-pressed="false">≠ two.sided</button><button class="opt" data-v="greater" aria-pressed="false">&gt; greater</button><button class="opt" data-v="less" aria-pressed="true">&lt; less</button></div></div>
+    <div><label for="t0">Estadístico T0 = <b id="t0v"></b></label><input id="t0" type="range" min="-4" max="4" step="0.01" value="-2.78"></div>
+    <div><label for="gl">Grados de libertad = <b id="glv"></b></label><input id="gl" type="range" min="2" max="60" step="1" value="14"></div>
+    <div><span class="big" id="pval"></span><p class="dec2" id="pdec"></p></div>
+    <p class="note" style="margin:0">Empieza con el somnífero (Práctica R, ej. 4: t = −2.778, df = 14, «less», p = 0.007404). La zona roja es la región crítica para α = 0.05.</p>
+   </div>
+  </div>
+
+  <div class="ftab">
+   <h3>Estadísticos y p-valor</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>Contraste</th><th>Estadístico bajo H0</th><th>p-valor</th></tr></thead><tbody>
     <tr><td>Media, σ conocida</td><td class="mj">\(Z=\dfrac{\overline{X}-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\)</td><td><code>pnorm(Z0, lower.tail = FALSE)</code> si H1: μ &gt; μ0</td></tr>
     <tr><td>Media, σ desconocida</td><td class="mj">\(T=\dfrac{\overline{X}-\mu_0}{S}\sqrt n\sim t_{n-1}\)</td><td>≠: \(2\min\{P(T&lt;T_0),P(T&gt;T_0)\}\) · &lt;: \(P(T&lt;T_0)\) · &gt;: \(P(T&gt;T_0)\)</td></tr>
     <tr><td>Varianza</td><td class="mj">\(\chi^2=\dfrac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\)</td><td><code>sigma.test</code></td></tr>
     <tr><td>Cociente de varianzas</td><td class="mj">\(F=\dfrac{S_1^2}{S_2^2}\sim F_{n_1-1,\,n_2-1}\)</td><td><code>var.test</code></td></tr>
+    <tr><td>Pareadas, D = X1 − X2</td><td class="mj">\(T=\dfrac{\overline{D}-d_0}{S_D/\sqrt n}\sim t_{n-1}\)</td><td><code>t.test(x, y, paired = TRUE, mu = d0)</code></td></tr>
+    <tr><td>Dos medias independientes</td><td>T con Sp (varianzas iguales) o Welch (distintas)</td><td><code>var.test</code> y luego <code>t.test(x, y, var.equal = …)</code></td></tr>
+    <tr><td>Proporciones</td><td class="mj">\(Z=\dfrac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\)</td><td><code>prop.test</code> (da X-squared, con corrección)</td></tr>
    </tbody></table></div>
-   <div class="two" style="margin-top:18px">
-    <div class="tc"><h3>Errores</h3><ul><li>Tipo I: rechazar H0 siendo cierta. Probabilidad α = nivel de significación.</li><li>Tipo II: aceptar H0 siendo falsa. Probabilidad β.</li><li>Rechazar H0 es una conclusión fiable (α controlado, resultado significativo). Aceptar H0 no lo es (β no controlado).</li></ul></div>
-    <div class="tc"><h3>Puntos críticos (dejan α a la derecha)</h3><ul><li>\(t_{0.25,10}\): <code>qt(0.25, df = 10, lower.tail = FALSE)</code> = 0.6998</li><li>\(\chi^2_{0.9312,10}\): <code>qchisq(0.9312, df = 10, lower.tail = FALSE)</code> = 4.33066</li><li>\(f_{0.35,12,6}\): <code>qf(0.35, 12, 6, lower.tail = FALSE)</code> = 1.412935</li><li>Al revés, el α de \(t_{\alpha,13}=1.21\): <code>pt(1.21, 13, lower.tail = FALSE)</code> = 0.1239</li><li>\(z_\alpha=-0.873\): <code>pnorm(-0.873, lower.tail = FALSE)</code> = 0.8087</li></ul></div>
-   </div>
   </div>
  </div>
 </section>
@@ -399,18 +439,18 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 .fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .form label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 .form input,.form select{width:100%;min-height:44px;font:16px "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.cres{background:linear-gradient(135deg,#17245a,#0f1a44);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px}
+.cres{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
-.fg{background:#0a1336;border-radius:10px;padding:10px 12px}
+.fg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .fg span{display:block;font-size:13px;color:var(--mut)}
 .fg b{font:800 clamp(20px,3vw,26px)/1.2 "Red Hat Display",system-ui,sans-serif;white-space:nowrap}
 .verd{font-size:18px;font-weight:700;margin:0}
-.redac{background:#f6f4ec;color:#1b1f33;border-radius:10px;padding:12px 14px;margin:0}
+.redac{background:#fffdf7;color:#1d2235;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}
 .presets{display:flex;flex-wrap:wrap;gap:6px}
 .presets .opt{min-height:40px;font-size:14px}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="calculadora">
+<section class="band alt" id="calculadora">
  <div class="wrap">
   <h2>Calculadora para problemas sin fichero</h2>
   <p class="lead">Para los ejercicios que solo dan x̄, S o σ y n (o nº de éxitos y n). Hace lo mismo que harías con <code>pt</code>, <code>pnorm</code> y <code>qt</code>, te da el código de R para el examen y la conclusión ya redactada. Úsala también para comprobar tus cuentas.</p>
@@ -443,7 +483,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 .copy{position:absolute;top:8px;right:8px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pan2)}
 .ch pre{max-height:none;padding-top:16px}
 </style>
-<section class="band alt" id="chuleta">
+<section class="band" id="chuleta">
  <div class="wrap">
   <h2>Chuleta de R para el examen</h2>
   <p class="lead">Ábrela en RStudio antes de empezar. Pon antes la carpeta de los datos: Session → Set Working Directory → To Source File Location.</p>
@@ -507,7 +547,7 @@ r <- t.test(x, mu = 30); r$p.value; r$conf.int; r$statistic; r$estimate</code></
 .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
 .fbar input{flex:1 1 220px;min-height:44px;font:16px "Red Hat Text";color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30em),1fr));gap:14px;align-items:start}
-.ex{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ex{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(30,40,80,.04)}
 .ex header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
 .num{font-weight:700;color:var(--yel);font-size:14px;white-space:nowrap}
 .ex h3{font-size:19px;flex:1 1 12em}
@@ -522,16 +562,16 @@ details[open]>summary::before{content:"−"}
 .apq{margin:0 0 4px;font-weight:700;color:var(--yel)}
 .res,.concl{margin:6px 0;font-size:15px}
 .res b,.concl b{display:inline-block;min-width:6.5em;color:var(--mut);font-weight:500}
-.concl{color:#ffd9d1}
+.concl{color:#1d2235}
 .cnt{color:var(--mut);font-size:14px;margin:0 0 12px}
 .mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mb{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:500}
-.mb[data-m=ok][aria-pressed=true]{background:#14615f;border-color:var(--teal)}
-.mb[data-m=rev][aria-pressed=true]{background:#7a2a1c;border-color:var(--red)}
-.ex[data-st=ok]{border-color:#2f8f8c}
-.ex[data-st=rev]{border-color:#b9452f}
+.mb[data-m=ok][aria-pressed=true]{background:#dcf2f0;border-color:var(--teal)}
+.mb[data-m=rev][aria-pressed=true]{background:#fde6df;border-color:var(--red)}
+.ex[data-st=ok]{border-color:#7cc7c3}
+.ex[data-st=rev]{border-color:#eaa08f}
 </style>
-<section class="band" id="resueltos">
+<section class="band alt" id="resueltos">
  <div class="wrap">
   <h2>Boletines y prácticas resueltos</h2>
   <p class="lead">Cada resultado está calculado con el fichero del profesor y coincide con sus soluciones. Intenta el ejercicio en RStudio y luego despliega.</p>
@@ -731,7 +771,7 @@ t.test(x, mu = 6.8, alternative = &quot;less&quot;)</code></pre><p class="res"><
 .clock .big{font-variant-numeric:tabular-nums;min-width:4.2em}
 .sim{display:grid;gap:14px}
 </style>
-<section class="band alt" id="simulacros">
+<section class="band" id="simulacros">
  <div class="wrap">
   <h2>Tres simulacros de 5 problemas</h2>
   <p class="lead">Como el examen: el profesor pasa los boletines a una IA y le pide 5 problemas. Aquí cada problema es una variante de un ejercicio de clase sobre sus mismos ficheros (otros valores de μ0, α o del nivel de confianza). Todos los resultados están calculados.</p>
@@ -777,19 +817,19 @@ prop.test(x = c(380, 3954), n = c(443, 4783))</code></pre><p class="res"><b>Resu
 .qz{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
 .qz summary{color:var(--ink);font-weight:500}
 .qz summary::before{display:none}
-.qn{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--blue);font-weight:700;font-size:14px}
-.qz p{margin:0 0 12px;color:#dfe5ff}
+.qn{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px}
+.qz p{margin:0 0 12px;color:var(--ink)}
 footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 </style>
 <style>
 .ale{display:grid;gap:14px;margin-top:16px}
 .ale .mk{display:none}
 .score{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;color:var(--mut)}
-.score .mb[aria-pressed=true]{background:var(--blue);border-color:#6f7ff0;color:var(--ink)}
+.score .mb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .nota{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:baseline;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .empty{color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;margin:0}
 </style>
-<section class="band" id="aleatorio">
+<section class="band alt" id="aleatorio">
  <div class="wrap">
   <h2>Examen aleatorio</h2>
   <p class="lead">Saca 5 problemas al azar, uno de cada tipo (descriptiva, una población, dos independientes, pareadas y proporciones), de los 46 ejercicios y los 15 problemas de los simulacros. Hazlo con RStudio y sin mirar. Al terminar, puntúa cada problema: cada uno vale 2 puntos.</p>
@@ -804,9 +844,9 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 
 <style>
 .fc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;margin-top:20px;align-items:start}
-.card3{min-height:260px;border-radius:16px;padding:28px;background:#f6f4ec;color:#1b1f33;display:grid;align-content:center;gap:14px;box-shadow:0 0 0 1px #2a3a78}
+.card3{min-height:260px;border-radius:16px;padding:28px;background:#fffdf7;color:#1d2235;display:grid;align-content:center;gap:14px;box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(30,40,80,.06)}
 .card3 .fq{font:700 clamp(20px,2.6vw,26px)/1.25 "Red Hat Display",system-ui,sans-serif;margin:0}
-.card3 .fa{font-size:17px;margin:0;border-top:1px solid #d8d4c4;padding-top:14px;overflow-wrap:anywhere}
+.card3 .fa{font-size:17px;margin:0;border-top:1px solid #ece6d6;padding-top:14px;overflow-wrap:anywhere}
 .card3 .fa[hidden]{display:none}
 .fbtn{display:flex;flex-wrap:wrap;gap:8px}
 .fbtn .opt{flex:1 1 9em}
@@ -816,7 +856,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 .bx span{font-size:13px;color:var(--mut)}
 @media(max-width:860px){.fc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="tarjetas">
+<section class="band" id="tarjetas">
  <div class="wrap">
   <h2>Tarjetas de memoria</h2>
   <p class="lead">Recordar sin mirar es lo que más fija. Lee la pregunta, responde en voz alta o en un papel y luego dale la vuelta. Si la fallas, vuelve dentro de 3 tarjetas; si la sabes, sube de caja y tarda más en salir.</p>
@@ -832,7 +872,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
  </div>
 </section>
 
-<section class="band" id="teoria">
+<section class="band alt" id="teoria">
  <div class="wrap">
   <h2>Preguntas de teoría</h2>
   <p class="lead">Lo que más se suele preguntar en los apartados de «razona la respuesta». Piensa la respuesta antes de abrir.</p>
@@ -856,7 +896,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
   </div>
  </div>
 </section>
-<footer><div class="wrap">Hecho con el material del Departamento de Matemática Aplicada II: Tema 4, Tema 6 (partes I y II y apéndice), Práctica ED, práctica de R, Boletín 4 y Boletín 6, y sus ficheros de datos.</div></footer>
+<footer><div class="wrap">Hecho con el material del Departamento de Matemática Aplicada II: Tema 4, Temas 6 y 7 (diapositivas IC-CH partes I y II y apéndice), Práctica ED, práctica de R, Boletín 4 y Boletín 6, y sus ficheros de datos.</div></footer>
 
 <script>
 {
@@ -900,17 +940,17 @@ const drawBox=()=>{const W=bs.clientWidth,H=bs.clientHeight;if(!W)return;
  const m=26,x0=5.5,x1=12.2,X=v=>m+(v-x0)/(x1-x0)*(W-2*m),cy=H*.5,bh=Math.min(70,H*.3);
  const narrow=W<420;const ticks=[];for(let v=6;v<=12;v+=narrow?2:1)ticks.push(v);
  const out=res.filter(v=>v<lo||v>hi);
- bs.innerHTML=`<line x1="${X(lo)}" x2="${X(Q1)}" y1="${cy}" y2="${cy}" stroke="#aab4dc" stroke-width="2"/><line x1="${X(Q3)}" x2="${X(hi)}" y1="${cy}" y2="${cy}" stroke="#aab4dc" stroke-width="2"/>
- <line x1="${X(lo)}" x2="${X(lo)}" y1="${cy-bh/4}" y2="${cy+bh/4}" stroke="#aab4dc" stroke-width="2"/><line x1="${X(hi)}" x2="${X(hi)}" y1="${cy-bh/4}" y2="${cy+bh/4}" stroke="#aab4dc" stroke-width="2"/>
- <rect x="${X(Q1)}" y="${cy-bh/2}" width="${X(Q3)-X(Q1)}" height="${bh}" rx="4" fill="#3b4fd8" fill-opacity=".55" stroke="#8d9bff" stroke-width="2"/>
- <line x1="${X(Me)}" x2="${X(Me)}" y1="${cy-bh/2}" y2="${cy+bh/2}" stroke="#4fc1c6" stroke-width="3"/>
- <circle cx="${X(mean)}" cy="${cy}" r="5" fill="#f7e463"/>
- ${out.map(v=>`<circle cx="${X(v)}" cy="${cy}" r="6" fill="none" stroke="#e8452c" stroke-width="2.5"/>`).join('')}
- ${res.map(v=>`<circle cx="${X(v)}" cy="${cy+bh/2+16}" r="3" fill="#aab4dc" fill-opacity=".6"/>`).join('')}
+ bs.innerHTML=`<line x1="${X(lo)}" x2="${X(Q1)}" y1="${cy}" y2="${cy}" stroke="#8a91ad" stroke-width="2"/><line x1="${X(Q3)}" x2="${X(hi)}" y1="${cy}" y2="${cy}" stroke="#8a91ad" stroke-width="2"/>
+ <line x1="${X(lo)}" x2="${X(lo)}" y1="${cy-bh/4}" y2="${cy+bh/4}" stroke="#8a91ad" stroke-width="2"/><line x1="${X(hi)}" x2="${X(hi)}" y1="${cy-bh/4}" y2="${cy+bh/4}" stroke="#8a91ad" stroke-width="2"/>
+ <rect x="${X(Q1)}" y="${cy-bh/2}" width="${X(Q3)-X(Q1)}" height="${bh}" rx="4" fill="#3b4fd8" fill-opacity=".18" stroke="#3b4fd8" stroke-width="2"/>
+ <line x1="${X(Me)}" x2="${X(Me)}" y1="${cy-bh/2}" y2="${cy+bh/2}" stroke="#138a85" stroke-width="3"/>
+ <circle cx="${X(mean)}" cy="${cy}" r="5" fill="#e0a100"/>
+ ${out.map(v=>`<circle cx="${X(v)}" cy="${cy}" r="6" fill="none" stroke="#d23f22" stroke-width="2.5"/>`).join('')}
+ ${res.map(v=>`<circle cx="${X(v)}" cy="${cy+bh/2+16}" r="3" fill="#8a91ad" fill-opacity=".6"/>`).join('')}
  <text x="${X(Q1)}" y="${cy-bh/2-10}" text-anchor="middle">Q1 ${+Q1.toFixed(3)}</text><text x="${X(Q3)}" y="${cy-bh/2-10}" text-anchor="middle">Q3 ${+Q3.toFixed(3)}</text>
- <text x="${X(Me)}" y="${cy-bh/2-30}" text-anchor="middle" style="fill:#4fc1c6">Me ${+Me.toFixed(3)}</text>
- ${out.length?`<text x="${X(out[0])}" y="${cy-18}" text-anchor="end" style="fill:#ff8a73">atípico ${out.join(', ')}</text>`:''}
- <line x1="${m}" x2="${W-m}" y1="${H-26}" y2="${H-26}" stroke="#2a3a78"/>${ticks.map(v=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle" style="fill:#aab4dc">${v}</text>`).join('')}`};
+ <text x="${X(Me)}" y="${cy-bh/2-30}" text-anchor="middle" style="fill:#138a85">Me ${+Me.toFixed(3)}</text>
+ ${out.length?`<text x="${X(out[0])}" y="${cy-18}" text-anchor="end" style="fill:#d23f22">atípico ${out.join(', ')}</text>`:''}
+ <line x1="${m}" x2="${W-m}" y1="${H-26}" y2="${H-26}" stroke="#d5d9e6"/>${ticks.map(v=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle" style="fill:#8a91ad">${v}</text>`).join('')}`};
 const roBox=new ResizeObserver(drawBox);roBox.observe(bs);
 
 /* ---------- distribución t y p-valor ---------- */
@@ -927,16 +967,16 @@ function drawT(){const W=ts.clientWidth,H=ts.clientHeight;if(!W)return;const t0=
  const pts=[];for(let v=-4.5;v<=4.5001;v+=.05)pts.push([v,tpdf(v,k)]);
  const area=(a,b,col,op)=>{const s=pts.filter(p=>p[0]>=a&&p[0]<=b);if(s.length<2)return '';return `<path d="M${X(s[0][0])},${base} ${s.map(p=>'L'+X(p[0])+','+Y(p[1])).join(' ')} L${X(s[s.length-1][0])},${base}Z" fill="${col}" fill-opacity="${op}"/>`};
  let p,crit='',pa='';const c1=tq(.975,k),c2=tq(.95,k);
- if(alt==='two.sided'){p=2*Math.min(tcdf(t0,k),1-tcdf(t0,k));const a=Math.abs(t0);crit=area(-4.5,-c1,'#e8452c',.55)+area(c1,4.5,'#e8452c',.55);pa=area(-4.5,-a,'#f7e463',.45)+area(a,4.5,'#f7e463',.45)}
- else if(alt==='greater'){p=1-tcdf(t0,k);crit=area(c2,4.5,'#e8452c',.55);pa=area(t0,4.5,'#f7e463',.45)}
- else{p=tcdf(t0,k);crit=area(-4.5,-c2,'#e8452c',.55);pa=area(-4.5,t0,'#f7e463',.45)}
+ if(alt==='two.sided'){p=2*Math.min(tcdf(t0,k),1-tcdf(t0,k));const a=Math.abs(t0);crit=area(-4.5,-c1,'#d23f22',.25)+area(c1,4.5,'#d23f22',.25);pa=area(-4.5,-a,'#e0a100',.45)+area(a,4.5,'#e0a100',.45)}
+ else if(alt==='greater'){p=1-tcdf(t0,k);crit=area(c2,4.5,'#d23f22',.25);pa=area(t0,4.5,'#e0a100',.45)}
+ else{p=tcdf(t0,k);crit=area(-4.5,-c2,'#d23f22',.25);pa=area(-4.5,t0,'#e0a100',.45)}
  const ticks=W<520?[-4,-2,0,2,4]:[-4,-3,-2,-1,0,1,2,3,4];
- ts.innerHTML=`${crit}${pa}<path d="${pts.map((q,i)=>(i?'L':'M')+X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="#eef1ff" stroke-width="2.5"/>
- <line x1="${X(t0)}" x2="${X(t0)}" y1="${top-6}" y2="${base}" stroke="#f7e463" stroke-width="2" stroke-dasharray="5 4"/>
- <text x="${X(t0)}" y="${top-10}" text-anchor="${t0<-3?'start':t0>3?'end':'middle'}" style="fill:#f7e463">T0 = ${t0.toFixed(2)}</text>
- <line x1="${m}" x2="${W-m}" y1="${base}" y2="${base}" stroke="#2a3a78"/>${ticks.map(v=>`<text x="${X(v)}" y="${H-12}" text-anchor="middle" style="fill:#aab4dc">${v}</text>`).join('')}`;
+ ts.innerHTML=`${crit}${pa}<path d="${pts.map((q,i)=>(i?'L':'M')+X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="#1d2235" stroke-width="2.5"/>
+ <line x1="${X(t0)}" x2="${X(t0)}" y1="${top-6}" y2="${base}" stroke="#a15c00" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="${X(t0)}" y="${top-10}" text-anchor="${t0<-3?'start':t0>3?'end':'middle'}" style="fill:#a15c00">T0 = ${t0.toFixed(2)}</text>
+ <line x1="${m}" x2="${W-m}" y1="${base}" y2="${base}" stroke="#d5d9e6"/>${ticks.map(v=>`<text x="${X(v)}" y="${H-12}" text-anchor="middle" style="fill:#8a91ad">${v}</text>`).join('')}`;
  document.getElementById('pval').textContent='p = '+(p<1e-4?p.toExponential(2):p.toFixed(4));
- const d=document.getElementById('pdec');d.textContent=p<=.05?'p ≤ 0.05: se rechaza H0 (T0 en la región crítica)':'p > 0.05: no se rechaza H0';d.style.color=p<=.05?'#ff8a73':'#4fc1c6';
+ const d=document.getElementById('pdec');d.textContent=p<=.05?'p ≤ 0.05: se rechaza H0 (T0 en la región crítica)':'p > 0.05: no se rechaza H0';d.style.color=p<=.05?'#d23f22':'#138a85';
  document.querySelectorAll('#altb .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===alt))}
 document.getElementById('altb').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b)return;alt=b.dataset.v;drawT()});
 T0.addEventListener('input',drawT);GL.addEventListener('input',drawT);
@@ -988,7 +1028,7 @@ function calc(){const tp=C('ctipo').value,x=+C('cx').value,sd=+C('cs').value,n=+
  else{const ph=x/n;st=(ph-m)/Math.sqrt(m*(1-m)/n);stl='Z0 (aprox. normal)';p=al==='two.sided'?2*Phi(-Math.abs(st)):al==='greater'?1-Phi(st):Phi(st);const q=zq(1-a/2),se=Math.sqrt(ph*(1-ph)/n);lo=Math.max(0,ph-q*se);hi=Math.min(1,ph+q*se);est='p̂ = '+fmt(ph);
   code=`prop.test(x = ${x}, n = ${n}, p = ${m}`+(al==='two.sided'?'':`, alternative = "${al}"`)+(a===.05?'':`, conf.level = ${1-a}`)+`)   # lo que harías en el examen`}
  C('cstl').textContent=stl;C('cst').textContent=fmt(st);C('cp').textContent=fmt(p);C('cicl').textContent='IC bilateral al '+L+' % para '+par;C('cic').textContent='['+fmt(lo,5)+', '+fmt(hi,5)+']';
- const rej=p<=a;C('cver').textContent=(rej?'p-valor = '+fmt(p)+' ≤ α = '+a+' → se rechaza H0':'p-valor = '+fmt(p)+' > α = '+a+' → no se rechaza H0');C('cver').style.color=rej?'#ff8a73':'var(--teal)';
+ const rej=p<=a;C('cver').textContent=(rej?'p-valor = '+fmt(p)+' ≤ α = '+a+' → se rechaza H0':'p-valor = '+fmt(p)+' > α = '+a+' → no se rechaza H0');C('cver').style.color=rej?'#d23f22':'var(--teal)';
  C('cred').textContent=`Contraste H0: ${par} ${nsym[al]} ${m} frente a H1: ${par} ${sym[al]} ${m}. Con ${est} y n = ${n}, el estadístico vale ${fmt(st)} y el p-valor ${fmt(p)}. `+(rej?`Con un nivel de significación α = ${a}, se rechaza H0: hay evidencias de que ${par} ${sym[al]} ${m}.`:`Con un nivel de significación α = ${a}, no se rechaza H0: no hay evidencias suficientes de que ${par} ${sym[al]} ${m}.`);
  C('ccode').textContent=code;
  C('cnote').textContent=tp==='p'?'prop.test aplica la corrección de continuidad: su p-valor y su IC salen algo distintos (butano: 0.000294 con prop.test). Si el enunciado da los datos, usa prop.test.':tp==='t'&&n>=30?'Con n ≥ 30 las diapositivas usan z(α/2) en el IC; R (t.test) usa la t. Con n grande casi no cambia.':'';
@@ -1423,6 +1463,10 @@ const EXAM = ((ST, DATA) => {
 if (typeof module !== 'undefined') module.exports = EXAM;
 
 
+
+/* ---------- enlaces de la tabla a los ejercicios ---------- */
+document.addEventListener('click',ev=>{const a=ev.target.closest('a.jump');if(!a)return;ev.preventDefault();const el=document.querySelector(a.getAttribute('href'));if(!el)return;
+ const all=document.querySelector('#fg [data-v="all"]');if(el.hidden&&all){document.getElementById('q').value='';all.click()}el.querySelector('details').open=true;el.scrollIntoView({block:'start'});el.style.outline='3px solid var(--blue)';setTimeout(()=>el.style.outline='',1800)});
 /* ---------- generador de exámenes ---------- */
 {
  const G=id=>document.getElementById(id),H=EXAM.H;let cur=null,gsec=0,gtm=null;
@@ -1432,7 +1476,7 @@ if (typeof module !== 'undefined') module.exports = EXAM;
  function paintHist(){G('ghist').innerHTML=hist.length?'Últimos exámenes: '+hist.slice(0,10).map(h=>`<button data-c="${H(h.c)}">${H(h.c)}</button>${h.n!=null?' ('+H(h.n)+')':''}`).join(' · '):''}
  function render(code){const mode=code[0],seed=parseInt(code.slice(1),10);const ex=EXAM.make(seed,mode);cur={code,ex};G('gcode').textContent=code;G('gnota').hidden=true;
   clearInterval(gtm);gtm=null;gsec=0;gshow();G('ggo').textContent='Empezar';
-  G('gex').innerHTML=ex.map((p,i)=>`<article class="ex"><header><span class="num">Problema ${i+1}</span><h3>${H(p.k)}</h3><span class="file">${H(p.f)}</span></header><p class="enun">${H(p.e).replace(/ ([a-g]\)) /g,'<br>$1 ')}</p><details><summary>Ver solución</summary>${p.s.map(a=>`<div class="ap"><p class="apq">${H(a.q)}</p>${a.code?`<pre><code>${H(a.code)}</code></pre>`:''}${a.res?`<p class="res"><b>Resultado</b> ${H(a.res)}</p>`:''}${a.concl?`<p class="concl"><b>Conclusión</b> ${H(a.concl)}</p>`:''}</div>`).join('')}</details><div class="score">Mi resultado: <button class="mb" data-v="2">Bien (2)</button><button class="mb" data-v="1">Regular (1)</button><button class="mb" data-v="0">Mal (0)</button></div></article>`).join('');
+  G('gex').innerHTML=ex.map((p,i)=>`<article class="ex"><header><span class="num">Problema ${i+1}</span><h3>${H(p.k.includes('Tema 4')?p.k:p.k+(/Media|Varianza|proporci/i.test(p.k)?' · Temas 6 y 7':' · Temas 6 y 7'))}</h3><span class="file">${H(p.f)}</span></header><p class="enun">${H(p.e).replace(/ ([a-g]\)) /g,'<br>$1 ')}</p><details><summary>Ver solución</summary>${p.s.map(a=>`<div class="ap"><p class="apq">${H(a.q)}</p>${a.code?`<pre><code>${H(a.code)}</code></pre>`:''}${a.res?`<p class="res"><b>Resultado</b> ${H(a.res)}</p>`:''}${a.concl?`<p class="concl"><b>Conclusión</b> ${H(a.concl)}</p>`:''}</div>`).join('')}</details><div class="score">Mi resultado: <button class="mb" data-v="2">Bien (2)</button><button class="mb" data-v="1">Regular (1)</button><button class="mb" data-v="0">Mal (0)</button></div></article>`).join('');
   const k=hist.findIndex(h=>h.c===code);if(k>=0)hist.splice(k,1);hist.unshift({c:code,n:null});saveH();paintHist();
   try{localStorage.setItem('m4gen',code)}catch(e){}}
  const newCode=()=>G('gmode').value+String(1+Math.floor(Math.random()*99999));
