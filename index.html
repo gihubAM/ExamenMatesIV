@@ -74,9 +74,9 @@ th{color:var(--mut);font-weight:500}
   <div class="ttl">
    <div>
     <h1>Mates IV · parcial final</h1>
-    <p class="lead">Todo lo que ha dado el profesor en una página: teoría de los Temas 4, 6 y 7, R, los boletines resueltos con sus ficheros y un generador de exámenes ilimitados. El examen serán 5 problemas sacados de los boletines y se puede usar RStudio.</p>
+    <p class="lead">Todo lo que ha dado el profesor en una página: teoría de los Temas 4 y 6, la hoja de comandos que dan en el examen, los boletines resueltos con sus ficheros y un generador de exámenes ilimitados. El examen serán 5 problemas sacados de los boletines y se puede usar RStudio.</p>
    </div>
-   <div class="chips"><span class="chip"><b>Tema 4</b> Estadística descriptiva</span><span class="chip"><b>Tema 6</b> Intervalos de confianza</span><span class="chip"><b>Tema 7</b> Contrastes de hipótesis</span><span class="chip"><b>R</b> t.test · var.test · prop.test</span></div>
+   <div class="chips"><span class="chip"><b>Tema 4</b> Estadística descriptiva</span><span class="chip"><b>Tema 6</b> Intervalos y contrastes</span><span class="chip"><b>Tema 7</b> Regresión lineal</span><span class="chip"><b>R</b> t.test · var.test · prop.test</span></div>
   </div>
   <div class="dec" aria-label="Elegir la función de R">
    <h2 class="dh">¿Qué función de R uso? Elige y te da el código</h2>
@@ -99,7 +99,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-ra
 nav a:hover{background:var(--pan2)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}}
 </style>
-<nav class="scroll" aria-label="Secciones"><a href="#generador">Generador de exámenes</a><a href="#metodo">Método</a><a href="#responder">Cómo responder</a><a href="#tema4">Tema 4</a><a href="#tabla">Tabla del profesor</a><a href="#tema6">Tema 6</a><a href="#tema7">Tema 7</a><a href="#calculadora">Calculadora</a><a href="#chuleta">Chuleta R</a><a href="#resueltos">Resueltos</a><a href="#simulacros">Simulacros</a><a href="#aleatorio">Examen aleatorio</a><a href="#tarjetas">Tarjetas</a><a href="#teoria">Teoría</a></nav>
+<nav class="scroll" aria-label="Secciones"><a href="#generador">Generador de exámenes</a><a href="#hoja">Hoja del examen</a><a href="#metodo">Método</a><a href="#responder">Cómo responder</a><a href="#tema4">Tema 4</a><a href="#tabla">Tabla del profesor</a><a href="#tema6">Tema 6 · intervalos</a><a href="#contrastes">Tema 6 · contrastes</a><a href="#tema7">Tema 7 · regresión</a><a href="#calculadora">Calculadora</a><a href="#chuleta">Chuleta R</a><a href="#resueltos">Resueltos</a><a href="#simulacros">Simulacros</a><a href="#aleatorio">Examen aleatorio</a><a href="#tarjetas">Tarjetas</a><a href="#teoria">Teoría</a></nav>
 
 <style>
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -141,11 +141,11 @@ nav a:hover{background:var(--pan2)}
 <section class="band gen" id="generador">
  <div class="wrap">
   <h2>Generador de exámenes</h2>
-  <p class="lead">Como hará el profesor: problemas sacados de los boletines y las prácticas, sobre sus mismos ficheros o con los contextos de clase, cambiando valores, α, nivel de confianza y el sentido del contraste. Cada examen trae 1 problema de descriptiva (Tema 4) y 4 de intervalos (Tema 6) y contrastes (Tema 7), como ha dicho el profesor. Las soluciones se calculan aquí mismo igual que en R. Hay exámenes ilimitados, y cada uno tiene un código para repetirlo.</p>
+  <p class="lead">Como hará el profesor: problemas sacados de los boletines y las prácticas, sobre sus mismos ficheros o con los contextos de clase, cambiando valores, α, nivel de confianza y el sentido del contraste. Cada examen trae 1 problema de descriptiva (Tema 4) y 4 de intervalos y contrastes (Tema 6). La regresión (Tema 7) se añadirá cuando tenga su material. Las soluciones se calculan aquí mismo igual que en R. Hay exámenes ilimitados, y cada uno tiene un código para repetirlo.</p>
   <div class="gbar">
    <div class="gctl">
     <button class="opt gprim" id="gnew">Nuevo examen</button>
-    <select id="gmode" aria-label="Tipo de examen"><option value="E">Examen (1 Tema 4 + 4 Temas 6 y 7)</option><option value="C">Solo intervalos y contrastes (5)</option><option value="D">Solo descriptiva (3)</option></select>
+    <select id="gmode" aria-label="Tipo de examen"><option value="E">Examen (1 Tema 4 + 4 Tema 6)</option><option value="C">Solo intervalos y contrastes (5)</option><option value="D">Solo descriptiva (3)</option></select>
     <input id="gcin" aria-label="Código de examen" placeholder="Código"><button class="opt" id="gload">Cargar</button>
    </div>
    <div class="clock"><span class="big" id="gclk">00:00</span><button class="opt" id="ggo">Empezar</button><button class="opt" id="gcopy">Copiar enunciados</button></div>
@@ -154,6 +154,83 @@ nav a:hover{background:var(--pan2)}
   <div class="nota" id="gnota" hidden><span class="big" id="gnum"></span><span id="gtxt"></span></div>
   <div class="gex" id="gex"></div>
   <div class="hist" id="ghist"></div>
+ </div>
+</section>
+
+<style>
+.hoja{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;margin-top:20px;align-items:start}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(30,40,80,.05)}
+.sheet h3{font-size:16px;color:var(--mut);margin:14px 0 4px;font-weight:700}
+.sheet h3:first-child{margin-top:0}
+.sheet pre{margin:0 0 4px;font-size:13.5px}
+.miss{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:16px 18px}
+.miss h3{font-size:19px;margin-bottom:8px}
+.miss li{margin:6px 0;font-size:15px}
+@media(max-width:900px){.hoja{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="hoja">
+ <div class="wrap">
+  <h2>La hoja de comandos que te dan en el examen</h2>
+  <p class="lead">El profesor dará esta hoja en la Prueba 3 (Temas 4, 6 y 7). No hace falta memorizar la sintaxis de lo que trae; lo que cuenta es saber <b>qué comando toca y qué opciones cambiar</b>. A la derecha está lo que no viene en la hoja y sí puede hacerte falta.</p>
+  <div class="hoja">
+   <div class="sheet">
+    <h3>Datos</h3>
+<pre><code>datos &lt;- read.csv2("fichero.csv");   datos &lt;- read.csv("fichero.csv")
+View(datos);   head(datos);   names(datos);   nrow(datos)
+x &lt;- datos$columna;   datos$nueva &lt;- 2*datos$columna
+subset(datos, x &gt; 0);   x[x &gt; 0]
+==   !=   &lt;   &lt;=   &gt;   &gt;=   &amp;   |</code></pre>
+    <h3>Descriptiva (Tema 4)</h3>
+<pre><code>mean(x);   median(x);   var(x);   sd(x);   summary(x)
+min(x);   max(x);   range(x);   IQR(x)
+quantile(x, probs=c(0, 0.25, 0.5, 0.75, 1))
+table(x);   prop.table(table(x));   cumsum(table(x))
+sort(table(x), decreasing=FALSE)
+cut(x, breaks=c(0, 5, 10), labels=NULL)
+sum(x &gt; 0);   mean(x &gt; 0)
+tapply(x, g, mean)
+barplot(table(x));   pie(table(x))
+hist(x, breaks="Sturges");   boxplot(x)</code></pre>
+    <h3>Intervalos y contrastes (Tema 6)</h3>
+<pre><code>t.test(x, mu=0, alternative="two.sided", conf.level=0.95)
+t.test(x, y, mu=0, paired=FALSE, var.equal=FALSE,
+       alternative="two.sided", conf.level=0.95)
+var.test(x, y, ratio=1, alternative="two.sided", conf.level=0.95)
+library(TeachingDemos)
+sigma.test(x, sigmasq=1, alternative="two.sided", conf.level=0.95)
+prop.test(x, n, p=0.5, alternative="two.sided", conf.level=0.95)
+prop.test(c(x1, x2), c(n1, n2), alternative="two.sided", conf.level=0.95)
+pnorm(q, mean=0, sd=1);   qnorm(p, mean=0, sd=1)
+
+alternative:   "two.sided"   "less"   "greater"</code></pre>
+    <h3>Regresión (Tema 7)</h3>
+<pre><code>plot(x, y);   cor(x, y)
+modelo &lt;- lm(y ~ x)
+summary(modelo);   modelo$coefficients
+confint(modelo, level=0.95)
+predict(modelo, data.frame(x=0), interval="none", level=0.95)
+
+interval:   "none"   "confidence"   "prediction"</code></pre>
+   </div>
+   <div class="miss">
+    <h3>Lo que no viene en la hoja (apréndetelo)</h3>
+    <ul>
+     <li><b>Qué test usar</b> en cada caso: está en la <a href="#tabla">tabla del profesor</a> y en el <a href="#inicio">decisor</a>.</li>
+     <li>Los valores por defecto de la hoja son <code>paired=FALSE</code> y <code>var.equal=FALSE</code>: <b>cámbialos a TRUE</b> con datos pareados o si <code>var.test</code> da varianzas iguales.</li>
+     <li><code>sigma.test</code> usa <b>la varianza</b>: si dicen σ = 9, escribe <code>sigmasq=81</code>.</li>
+     <li>La hoja solo trae <code>pnorm</code> y <code>qnorm</code>, que dan la cola izquierda. Para la derecha: <code>1 - pnorm(Z0)</code>. Para z(α/2): <code>qnorm(1 - alfa/2)</code>.</li>
+     <li>Para la t sin fichero (x̄, S, n) hacen falta <code>pt(T0, df=n-1)</code> y <code>qt(1 - alfa/2, df=n-1)</code>, que <b>no están en la hoja</b>. Con n ≥ 30 vale la Z (<code>pnorm</code>/<code>qnorm</code>), como dice la tabla del profesor.</li>
+     <li>Porcentajes: <code>mean(x &lt;= a)*100</code>. Intervalo (a, b]: <code>sum(x &gt; a &amp; x &lt;= b)</code>.</li>
+     <li>Percentiles concretos: <code>quantile(x, probs=0.7)</code>. «Mínimo del 30 % que más» es P70.</li>
+     <li>CV: <code>sd(x)/mean(x)</code>. IQR por grupos: <code>tapply(x, g, IQR)</code>.</li>
+     <li><code>cut</code>: cierra por la derecha; <code>breaks=4</code> también vale para 4 intervalos iguales; con <code>right=FALSE</code> añade <code>include.lowest=TRUE</code> para incluir el máximo.</li>
+     <li>Columnas con huecos (NA): <code>na.omit(datos$col)</code>.</li>
+     <li>Contar éxitos para <code>prop.test</code>: <code>table(datos$Coche)</code> o <code>table(datos$Genero, datos$Coche)</code>.</li>
+     <li>IC de σ: raíz cuadrada de los extremos del IC de σ² que da <code>sigma.test</code>.</li>
+     <li>Si <code>library(TeachingDemos)</code> da error: <code>install.packages("TeachingDemos")</code>.</li>
+    </ul>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -209,7 +286,7 @@ alternative hypothesis: true mean is not equal to 30   <span style="color:#8a91a
 sample estimates:
 mean of x
   31.9534                                <span style="color:#8a91ad"># media muestral</span></pre>
-    <p class="note">Ejemplo de clase (ozono.csv, μ0 = 30). p = 0.01182 &lt; 0.05 → se rechaza H0: el nivel medio no es óptimo. También <code>test1$p.value</code> y <code>test1$conf.int</code>.</p>
+    <p class="note">Ejemplo de clase (ozono.csv, μ0 = 30). p = 0.01182 &lt; 0.05 → se rechaza H0: el nivel medio no es óptimo. </p>
     <p class="tip">Con un contraste unilateral, R da un IC unilateral: con <code>"greater"</code> sale [L, Inf); con <code>"less"</code>, (−Inf, U]. Si piden un IC bilateral, repite sin <code>alternative</code>.</p>
    </div>
   </div>
@@ -370,7 +447,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
   <div class="ftab">
    <h3>Intervalos para una población</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>Caso</th><th>Intervalo de confianza al 100(1 − α) %</th><th>R</th></tr></thead><tbody>
-    <tr><td>Media, σ conocida (X normal o n ≥ 30)</td><td class="mj">\(\left[\overline{X} \mp z_{\alpha/2}\dfrac{\sigma}{\sqrt n}\right]\)</td><td><code>qnorm(alfa/2, lower.tail = FALSE)</code></td></tr>
+    <tr><td>Media, σ conocida (X normal o n ≥ 30)</td><td class="mj">\(\left[\overline{X} \mp z_{\alpha/2}\dfrac{\sigma}{\sqrt n}\right]\)</td><td><code>qnorm(1 - alfa/2)</code></td></tr>
     <tr><td>Media, σ desconocida, n ≥ 30 (X cualquiera)</td><td class="mj">\(\left[\overline{X} \mp z_{\alpha/2}\dfrac{S}{\sqrt n}\right]\)</td><td><code>t.test(x)</code></td></tr>
     <tr><td>Media, σ desconocida, n &lt; 30 (X normal)</td><td class="mj">\(\left[\overline{X} \mp t_{\alpha/2,\,n-1}\dfrac{S}{\sqrt n}\right]\)</td><td><code>t.test(x, conf.level = )</code></td></tr>
     <tr><td>Varianza, μ desconocida (X normal)</td><td class="mj">\(\left[\dfrac{(n-1)S^2}{\chi^2_{\alpha/2,\,n-1}},\ \dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2,\,n-1}}\right]\)</td><td><code>sigma.test(x)</code></td></tr>
@@ -392,15 +469,15 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 
    <div class="two" style="margin-top:18px">
     <div class="tc"><h3>Puntos críticos (dejan α a la derecha)</h3><ul><li>\(t_{0.25,10}\): <code>qt(0.25, df = 10, lower.tail = FALSE)</code> = 0.6998</li><li>\(\chi^2_{0.9312,10}\): <code>qchisq(0.9312, df = 10, lower.tail = FALSE)</code> = 4.33066</li><li>\(f_{0.35,12,6}\): <code>qf(0.35, 12, 6, lower.tail = FALSE)</code> = 1.412935</li><li>Al revés, el α de \(t_{\alpha,13}=1.21\): <code>pt(1.21, 13, lower.tail = FALSE)</code> = 0.1239</li><li>\(z_\alpha=-0.873\): <code>pnorm(-0.873, lower.tail = FALSE)</code> = 0.8087</li></ul></div>
-    <div class="tc"><h3>Intervalos con R</h3><ul><li>Media: <code>t.test(x, conf.level = 0.9)$conf.int</code></li><li>Varianza: <code>sigma.test(x)$conf.int</code> (TeachingDemos)</li><li>Cociente: <code>var.test(x, y)$conf.int</code></li><li>Proporción: <code>prop.test(x, n)$conf.int</code></li><li>Con <code>alternative</code> sale un IC unilateral; si piden bilateral, no lo pongas.</li></ul></div>
+    <div class="tc"><h3>Intervalos con R</h3><ul><li>Media: <code>t.test(x, conf.level=0.90)</code></li><li>Varianza: <code>sigma.test(x, conf.level=0.95)</code> (TeachingDemos)</li><li>Cociente: <code>var.test(x, y, ratio=1)</code></li><li>Proporción: <code>prop.test(x, n)</code></li><li>R imprime el intervalo en «confidence interval».</li><li>Con <code>alternative</code> sale un IC unilateral; si piden bilateral, no lo pongas.</li></ul></div>
    </div>
   </div>
  </div>
 </section>
 
-<section class="band" id="tema7">
+<section class="band" id="contrastes">
  <div class="wrap">
-  <h2>Tema 7 · Contrastes de hipótesis</h2>
+  <h2>Tema 6 · Contrastes de hipótesis</h2>
   <p class="lead">El bloque con más peso del examen. Cada problema pide casi siempre lo mismo: plantear H0 y H1, dar el estadístico y el p-valor, y concluir. El paso a paso y la traducción del enunciado a <code>alternative</code> están en <a href="#metodo">Método</a>; qué comando usar en cada caso, en la <a href="#tabla">tabla del profesor</a>.</p>
   <div class="two" style="margin-top:18px">
    <div class="tc"><h3>Hipótesis y decisión</h3><ul><li>H0 lleva el igual (=, ≤, ≥); H1 no (≠, &lt;, &gt;).</li><li><b>p-valor ≤ α → se rechaza H0</b>: hay evidencias de H1.</li><li><b>p-valor &gt; α → no se rechaza H0</b>: no hay evidencias suficientes.</li><li>p-valor: el α más pequeño con el que se rechaza H0.</li></ul></div>
@@ -421,7 +498,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
   <div class="ftab">
    <h3>Estadísticos y p-valor</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>Contraste</th><th>Estadístico bajo H0</th><th>p-valor</th></tr></thead><tbody>
-    <tr><td>Media, σ conocida</td><td class="mj">\(Z=\dfrac{\overline{X}-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\)</td><td><code>pnorm(Z0, lower.tail = FALSE)</code> si H1: μ &gt; μ0</td></tr>
+    <tr><td>Media, σ conocida</td><td class="mj">\(Z=\dfrac{\overline{X}-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\)</td><td><code>1 - pnorm(Z0)</code> si H1: μ &gt; μ0</td></tr>
     <tr><td>Media, σ desconocida</td><td class="mj">\(T=\dfrac{\overline{X}-\mu_0}{S}\sqrt n\sim t_{n-1}\)</td><td>≠: \(2\min\{P(T&lt;T_0),P(T&gt;T_0)\}\) · &lt;: \(P(T&lt;T_0)\) · &gt;: \(P(T&gt;T_0)\)</td></tr>
     <tr><td>Varianza</td><td class="mj">\(\chi^2=\dfrac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\)</td><td><code>sigma.test</code></td></tr>
     <tr><td>Cociente de varianzas</td><td class="mj">\(F=\dfrac{S_1^2}{S_2^2}\sim F_{n_1-1,\,n_2-1}\)</td><td><code>var.test</code></td></tr>
@@ -432,6 +509,28 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
   </div>
  </div>
 </section>
+
+<section class="band alt" id="tema7">
+ <div class="wrap">
+  <h2>Tema 7 · Regresión lineal</h2>
+  <p class="lead">La hoja de la Prueba 3 confirma que el Tema 7 es regresión lineal. Todavía no tengo sus apuntes ni su boletín, así que aquí solo explico qué hace cada comando de la hoja (según la documentación de R, no según los apuntes del profesor). Cuando me los pases, añadiré teoría, ejercicios resueltos y problemas al generador.</p>
+  <div class="scroll" style="margin-top:18px"><table class="stack">
+   <thead><tr><th>Comando de la hoja</th><th>Qué hace</th></tr></thead>
+   <tbody>
+    <tr><td><code>plot(x, y)</code></td><td>Diagrama de dispersión: ver si la nube de puntos parece una recta.</td></tr>
+    <tr><td><code>cor(x, y)</code></td><td>Coeficiente de correlación lineal r, entre −1 y 1. El signo da el sentido de la relación y cuanto más cerca de ±1, más fuerte es.</td></tr>
+    <tr><td><code>modelo &lt;- lm(y ~ x)</code></td><td>Ajusta la recta de regresión de y sobre x: ŷ = b0 + b1·x. Primero va la variable que se quiere predecir.</td></tr>
+    <tr><td><code>summary(modelo)</code></td><td>Coeficientes con su error estándar, t y p-valor (el de x contrasta H0: pendiente = 0) y el coeficiente de determinación R² («Multiple R-squared»).</td></tr>
+    <tr><td><code>modelo$coefficients</code></td><td>b0 («(Intercept)», ordenada en el origen) y b1 (pendiente).</td></tr>
+    <tr><td><code>confint(modelo, level=0.95)</code></td><td>Intervalos de confianza para b0 y b1.</td></tr>
+    <tr><td><code>predict(modelo, data.frame(x=5), interval="none")</code></td><td>Predicción puntual de y para x = 5. El nombre dentro de <code>data.frame</code> debe ser el de la variable usada en <code>lm</code>.</td></tr>
+    <tr><td><code>interval="confidence"</code></td><td>Intervalo para la media de y en ese valor de x.</td></tr>
+    <tr><td><code>interval="prediction"</code></td><td>Intervalo para un valor individual de y en ese x; siempre es más ancho que el de confianza.</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+
 
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:22px;align-items:start}
@@ -450,7 +549,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 .presets .opt{min-height:40px;font-size:14px}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="calculadora">
+<section class="band" id="calculadora">
  <div class="wrap">
   <h2>Calculadora para problemas sin fichero</h2>
   <p class="lead">Para los ejercicios que solo dan x̄, S o σ y n (o nº de éxitos y n). Hace lo mismo que harías con <code>pt</code>, <code>pnorm</code> y <code>qt</code>, te da el código de R para el examen y la conclusión ya redactada. Úsala también para comprobar tus cuentas.</p>
@@ -483,9 +582,9 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 .copy{position:absolute;top:8px;right:8px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pan2)}
 .ch pre{max-height:none;padding-top:16px}
 </style>
-<section class="band" id="chuleta">
+<section class="band alt" id="chuleta">
  <div class="wrap">
-  <h2>Chuleta de R para el examen</h2>
+  <h2>Chuleta completa de R</h2>
   <p class="lead">Ábrela en RStudio antes de empezar. Pon antes la carpeta de los datos: Session → Set Working Directory → To Source File Location.</p>
   <div class="ch"><button class="copy" id="cp">Copiar</button>
 <pre id="chu"><code>## ---------- CARGA ----------
@@ -517,7 +616,7 @@ t.test(x, mu = 30, alternative = "two.sided", conf.level = 0.95)  # media
 #   alternative: "two.sided" (≠), "greater" (>), "less" (<)
 install.packages("TeachingDemos"); library(TeachingDemos)
 sigma.test(x, sigmasq = 81, alternative = "greater")              # varianza
-sigma.test(x, sigma = 9, alternative = "greater")                 # igual, con σ
+# σ = 9 → sigmasq = 81 (la hoja del examen usa sigmasq)
 prop.test(x = 550, n = 2000, p = 0.3, alternative = "less")        # proporción
 
 ## ---------- TEMA 6: DOS POBLACIONES ----------
@@ -531,14 +630,14 @@ table(datos$Genero, datos$Coche)        # contar éxitos para prop.test
 ## ---------- SIN FICHERO (x̄, S, n) ----------
 T0 <- (xm - mu0)/(S/sqrt(n))
 pt(T0, df = n-1)                        # p si H1: <
-pt(T0, df = n-1, lower.tail = FALSE)    # p si H1: >
+1 - pt(T0, df = n-1)                    # p si H1: >   (pt y qt no vienen en la hoja)
 2*pt(-abs(T0), df = n-1)                # p si H1: ≠
-xm + c(-1, 1)*qt(alfa/2, df = n-1, lower.tail = FALSE)*S/sqrt(n)  # IC
-Z0 <- (xm - mu0)/(sigma/sqrt(n)); pnorm(Z0, lower.tail = FALSE)  # σ conocida
-qnorm(0.025, lower.tail = FALSE)        # z(α/2) para el 95 %: 1.959964
+xm + c(-1, 1)*qt(1 - alfa/2, df = n-1)*S/sqrt(n)  # IC
+Z0 <- (xm - mu0)/(sigma/sqrt(n)); 1 - pnorm(Z0)  # σ conocida, H1: >
+qnorm(0.975)                            # z(α/2) para el 95 %: 1.959964
 
 ## ---------- GUARDAR PARTES DEL RESULTADO ----------
-r <- t.test(x, mu = 30); r$p.value; r$conf.int; r$statistic; r$estimate</code></pre>
+r <- t.test(x, mu = 30); r$p.value; r$conf.int   # opcional: no viene en la hoja</code></pre>
   </div>
  </div>
 </section>
@@ -571,7 +670,7 @@ details[open]>summary::before{content:"−"}
 .ex[data-st=ok]{border-color:#7cc7c3}
 .ex[data-st=rev]{border-color:#eaa08f}
 </style>
-<section class="band alt" id="resueltos">
+<section class="band" id="resueltos">
  <div class="wrap">
   <h2>Boletines y prácticas resueltos</h2>
   <p class="lead">Cada resultado está calculado con el fichero del profesor y coincide con sus soluciones. Intenta el ejercicio en RStudio y luego despliega.</p>
@@ -735,7 +834,7 @@ t.test(d$Antes, d$Despues, paired = TRUE, alternative = &quot;greater&quot;)</co
 <article class="ex" id="ej-di-A" data-id="di-A" data-k="m1" data-g="di" data-txt="clase · a ozono: media (t.test) si el valor óptimo de ozono es 30, ¿podemos asegurar con α = 0.05 que el nivel medio es óptimo? n = 191, así que no hace falta normalidad. ozono.csv"><header><span class="num">Clase · A</span><h3>Ozono: media (t.test)</h3><span class="file">ozono.csv</span></header><p class="enun">Si el valor óptimo de ozono es 30, ¿podemos asegurar con α = 0.05 que el nivel medio es óptimo? n = 191, así que no hace falta normalidad.</p><details><summary>Ver solución</summary><div class="ap"><pre><code>datos_ozono &lt;- read.csv2(&quot;ozono.csv&quot;)
 Nivel_ozono &lt;- datos_ozono$Nivel_ozono
 test1 &lt;- t.test(Nivel_ozono, mu = 30)
-test1; test1$p.value; test1$conf.int</code></pre><p class="res"><b>Resultado</b> t = 2.5421, df = 190, p-valor = 0.01182 · IC 95 % = [30.43765, 33.46916] · media = 31.9534</p><p class="concl"><b>Conclusión</b> p &lt; α: el nivel medio no es óptimo.</p></div></details><div class="mk"><button class="mb" data-m="ok">Lo domino</button><button class="mb" data-m="rev">Repasar</button></div></article>
+test1</code></pre><p class="res"><b>Resultado</b> t = 2.5421, df = 190, p-valor = 0.01182 · IC 95 % = [30.43765, 33.46916] · media = 31.9534</p><p class="concl"><b>Conclusión</b> p &lt; α: el nivel medio no es óptimo.</p></div></details><div class="mk"><button class="mb" data-m="ok">Lo domino</button><button class="mb" data-m="rev">Repasar</button></div></article>
 <article class="ex" id="ej-di-B" data-id="di-B" data-k="m1" data-g="di" data-txt="clase · b ozono: varianza (sigma.test) la contaminación es estable si la desviación típica es ≤ 9. ¿podemos asegurar con α = 0.05 que se mantiene estable? ozono.csv"><header><span class="num">Clase · B</span><h3>Ozono: varianza (sigma.test)</h3><span class="file">ozono.csv</span></header><p class="enun">La contaminación es estable si la desviación típica es ≤ 9. ¿Podemos asegurar con α = 0.05 que se mantiene estable?</p><details><summary>Ver solución</summary><div class="ap"><pre><code>install.packages(&quot;TeachingDemos&quot;); library(TeachingDemos)
 # H0: sigma^2 &lt;= 81   H1: sigma^2 &gt; 81
 sigma.test(Nivel_ozono, sigmasq = 81, alternative = &quot;greater&quot;)
@@ -771,7 +870,7 @@ t.test(x, mu = 6.8, alternative = &quot;less&quot;)</code></pre><p class="res"><
 .clock .big{font-variant-numeric:tabular-nums;min-width:4.2em}
 .sim{display:grid;gap:14px}
 </style>
-<section class="band" id="simulacros">
+<section class="band alt" id="simulacros">
  <div class="wrap">
   <h2>Tres simulacros de 5 problemas</h2>
   <p class="lead">Como el examen: el profesor pasa los boletines a una IA y le pide 5 problemas. Aquí cada problema es una variante de un ejercicio de clase sobre sus mismos ficheros (otros valores de μ0, α o del nivel de confianza). Todos los resultados están calculados.</p>
@@ -783,7 +882,7 @@ t.test(x, mu = 6.8, alternative = &quot;less&quot;)</code></pre><p class="res"><
 mean(datos$Altura); sd(datos$Altura)</code></pre><p class="res"><b>Resultado</b> Media = 170.8726 cm · S = 11.05315</p></div><div class="ap"><p class="apq">b</p><pre><code>quantile(datos$Peso, 0.75)</code></pre><p class="res"><b>Resultado</b> P75 = 80.4 kg</p></div><div class="ap"><p class="apq">c</p><pre><code>mean(datos$Ingresos &lt;= 25)*100</code></pre><p class="res"><b>Resultado</b> 58.90 %</p></div><div class="ap"><p class="apq">d</p><pre><code>mean(datos$Altura[datos$Genero == &quot;M&quot;])</code></pre><p class="res"><b>Resultado</b> 166.8013 cm</p></div><div class="ap"><p class="apq">e</p><pre><code>tapply(datos$Peso, datos$Genero, IQR)</code></pre><p class="res"><b>Resultado</b> H = 17.975 · M = 18.6</p><p class="concl"><b>Conclusión</b> Más dispersión en las mujeres.</p></div><div class="ap"><p class="apq">f</p><pre><code>alt &lt;- cut(datos$Altura, breaks = c(-Inf, 160, 180, Inf), labels = c(&quot;baja&quot;,&quot;media&quot;,&quot;alta&quot;))
 prop.table(table(alt))*100</code></pre><p class="res"><b>Resultado</b> baja 16.93 % · media 63.10 % · alta 19.97 %</p></div></details></article><article class="ex sp" data-k="m1" data-id="s1-2" data-src="Simulacro 1 · P2"><header><span class="num">Problema 2</span><h3>Media de una población</h3><span class="file">ozono.csv</span></header><p class="enun">a) Con α = 0.05, ¿podemos afirmar que el nivel medio de ozono es mayor que 31? Escribe el contraste, el p-valor y la conclusión. b) Calcula un IC al 99 % para el nivel medio. ¿Contiene el valor óptimo 30?</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>oz &lt;- read.csv2(&quot;ozono.csv&quot;)$Nivel_ozono
 # H0: mu &lt;= 31   H1: mu &gt; 31
-t.test(oz, mu = 31, alternative = &quot;greater&quot;)</code></pre><p class="res"><b>Resultado</b> t = 1.2407, df = 190, p-valor = 0.1081</p><p class="concl"><b>Conclusión</b> p &gt; 0.05: no hay evidencias de que la media supere 31.</p></div><div class="ap"><p class="apq">b</p><pre><code>t.test(oz, conf.level = 0.99)$conf.int</code></pre><p class="res"><b>Resultado</b> IC 99 % = [29.95398, 33.95283]</p><p class="concl"><b>Conclusión</b> 30 ∈ IC: al 99 % no podríamos rechazar μ = 30 (al 95 % sí, ver ejemplo de clase).</p></div></details></article><article class="ex sp" data-k="ind" data-id="s1-3" data-src="Simulacro 1 · P3"><header><span class="num">Problema 3</span><h3>Dos poblaciones independientes</h3><span class="file">granja.csv</span></header><p class="enun">Asumiendo normalidad: a) ¿Puede suponerse que las dos máquinas tienen la misma varianza (α = 0.05)? b) ¿Hay evidencias de que la máquina nueva carga, de media, menos kilos que la vieja? Contraste, p-valor y conclusión con α = 0.05.</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>g &lt;- read.csv2(&quot;granja.csv&quot;)
+t.test(oz, mu = 31, alternative = &quot;greater&quot;)</code></pre><p class="res"><b>Resultado</b> t = 1.2407, df = 190, p-valor = 0.1081</p><p class="concl"><b>Conclusión</b> p &gt; 0.05: no hay evidencias de que la media supere 31.</p></div><div class="ap"><p class="apq">b</p><pre><code>t.test(oz, conf.level = 0.99)</code></pre><p class="res"><b>Resultado</b> IC 99 % = [29.95398, 33.95283]</p><p class="concl"><b>Conclusión</b> 30 ∈ IC: al 99 % no podríamos rechazar μ = 30 (al 95 % sí, ver ejemplo de clase).</p></div></details></article><article class="ex sp" data-k="ind" data-id="s1-3" data-src="Simulacro 1 · P3"><header><span class="num">Problema 3</span><h3>Dos poblaciones independientes</h3><span class="file">granja.csv</span></header><p class="enun">Asumiendo normalidad: a) ¿Puede suponerse que las dos máquinas tienen la misma varianza (α = 0.05)? b) ¿Hay evidencias de que la máquina nueva carga, de media, menos kilos que la vieja? Contraste, p-valor y conclusión con α = 0.05.</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>g &lt;- read.csv2(&quot;granja.csv&quot;)
 var.test(g$nueva, g$vieja)</code></pre><p class="res"><b>Resultado</b> p-valor = 0.7049 · IC = [0.509, 1.581]</p><p class="concl"><b>Conclusión</b> Varianzas iguales.</p></div><div class="ap"><p class="apq">b</p><pre><code># H0: muN - muV &gt;= 0   H1: muN - muV &lt; 0
 t.test(g$nueva, g$vieja, alternative = &quot;less&quot;, var.equal = TRUE)</code></pre><p class="res"><b>Resultado</b> t = 0.7009, df = 98, p-valor = 0.7575 · medias 23.4456 y 23.2458</p><p class="concl"><b>Conclusión</b> No hay evidencias de que la nueva cargue menos.</p></div></details></article><article class="ex sp" data-k="par" data-id="s1-4" data-src="Simulacro 1 · P4"><header><span class="num">Problema 4</span><h3>Datos pareados</h3><span class="file">Prob13Boletin6.csv</span></header><p class="enun">Con los datos de colesterol antes y después del programa (normales): a) IC bilateral al 95 % para la reducción media. b) ¿Se puede afirmar con α = 0.05 que la reducción media es mayor de 20 unidades? Contraste, p-valor y estadístico.</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>d &lt;- read.csv2(&quot;Prob13Boletin6.csv&quot;)
 t.test(d$Antes, d$Despues, paired = TRUE)</code></pre><p class="res"><b>Resultado</b> IC 95 % = [18.99466, 42.83867] · reducción media = 30.917</p></div><div class="ap"><p class="apq">b</p><pre><code># H0: muA - muD &lt;= 20   H1: muA - muD &gt; 20
@@ -799,12 +898,12 @@ var.test(d$RioA, d$RioB, conf.level = 0.90)</code></pre><p class="res"><b>Result
 t.test(d$Despues, d$Antes, paired = TRUE)</code></pre><p class="res"><b>Resultado</b> IC 95 % = [0.0805, 0.6261] · aumento medio = 0.3533 h</p></div><div class="ap"><p class="apq">b</p><pre><code># H0: muD - muA &lt;= 0.2   H1: muD - muA &gt; 0.2
 t.test(d$Despues, d$Antes, mu = 0.2, paired = TRUE, alternative = &quot;greater&quot;)</code></pre><p class="res"><b>Resultado</b> t = 1.2055, p-valor = 0.124</p><p class="concl"><b>Conclusión</b> No se puede afirmar que el aumento supere 0.2 h.</p></div></details></article><article class="ex sp" data-k="m1" data-id="s2-5" data-src="Simulacro 2 · P5"><header><span class="num">Problema 5</span><h3>Varianza de una población</h3><span class="file">ozono.csv</span></header><p class="enun">Con α = 0.05, ¿es la desviación típica del nivel de ozono distinta de 10? Da el IC al 95 % para σ².</p><details><summary>Ver solución</summary><div class="ap"><pre><code>library(TeachingDemos)
 oz &lt;- read.csv2(&quot;ozono.csv&quot;)$Nivel_ozono
-sigma.test(oz, sigma = 10)</code></pre><p class="res"><b>Resultado</b> p-valor = 0.2186 · IC 95 % para σ² = [93.1426, 139.4003] · S = 10.62</p><p class="concl"><b>Conclusión</b> 100 ∈ IC: no hay evidencias de que σ ≠ 10.</p></div></details></article></div>
+sigma.test(oz, sigmasq = 100)   # σ = 10 → σ² = 100</code></pre><p class="res"><b>Resultado</b> p-valor = 0.2186 · IC 95 % para σ² = [93.1426, 139.4003] · S = 10.62</p><p class="concl"><b>Conclusión</b> 100 ∈ IC: no hay evidencias de que σ ≠ 10.</p></div></details></article></div>
 <div class="sim" id="sim2" hidden><article class="ex sp" data-k="desc" data-id="s3-1" data-src="Simulacro 3 · P1"><header><span class="num">Problema 1</span><h3>Descriptiva</h3><span class="file">datosenergia.csv</span></header><p class="enun">a) Media y mediana de Demanda. b) Demanda mínima del 10 % de hogares que más demandan. c) % de hogares con demanda mayor que 180 MWh. d) IQR de la demanda por tipo de vivienda: ¿cuál es más dispersa? e) Tabla de frecuencias absolutas y relativas acumuladas de Habitantes. ¿Qué % de viviendas tiene 3 habitantes o menos?</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a–c</p><pre><code>d &lt;- read.csv2(&quot;datosenergia.csv&quot;)
 D &lt;- d$Demanda
 mean(D); median(D); quantile(D, 0.90); mean(D &gt; 180)*100</code></pre><p class="res"><b>Resultado</b> Media = 128.0826 · Mediana = 128.3349 · P90 = 189.9335 · 14 %</p></div><div class="ap"><p class="apq">d</p><pre><code>tapply(D, d$Tipo, IQR)</code></pre><p class="res"><b>Resultado</b> AP = 75.99 · CA = 56.66 · CI = 63.23</p><p class="concl"><b>Conclusión</b> Más dispersos los apartamentos (AP).</p></div><div class="ap"><p class="apq">e</p><pre><code>h &lt;- table(d$Habitantes)
 cbind(h, cumsum(h), cumsum(prop.table(h)))</code></pre><p class="res"><b>Resultado</b> n: 124, 115, 120, 112, 129 · F: 0.2067, 0.3983, 0.5983, 0.785, 1</p><p class="concl"><b>Conclusión</b> 3 habitantes o menos: 59.83 %.</p></div></details></article><article class="ex sp" data-k="m1" data-id="s3-2" data-src="Simulacro 3 · P2"><header><span class="num">Problema 2</span><h3>Media de una población</h3><span class="file">empleados.csv</span></header><p class="enun">a) IC al 95 % para la altura media de los empleados. b) Con α = 0.01, ¿es la altura media mayor que 170 cm?</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>d &lt;- read.csv2(&quot;empleados.csv&quot;)
-t.test(d$Altura)$conf.int</code></pre><p class="res"><b>Resultado</b> IC 95 % = [175.3618, 178.6382] · media = 177</p></div><div class="ap"><p class="apq">b</p><pre><code>t.test(d$Altura, mu = 170, alternative = &quot;greater&quot;)</code></pre><p class="res"><b>Resultado</b> t = 8.4793, df = 98, p-valor = 1.19·10⁻¹³</p><p class="concl"><b>Conclusión</b> Sí, la altura media supera 170 cm.</p></div></details></article><article class="ex sp" data-k="ind" data-id="s3-3" data-src="Simulacro 3 · P3"><header><span class="num">Problema 3</span><h3>Dos poblaciones independientes</h3><span class="file">pacientes.csv</span></header><p class="enun">a) IC al 90 % para el cociente de varianzas placebo/tratamiento. ¿Iguales? b) IC al 99 % para la diferencia de medias μp − μt. ¿Hay diferencia?</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>d &lt;- read.csv2(&quot;pacientes.csv&quot;)
+t.test(d$Altura)</code></pre><p class="res"><b>Resultado</b> IC 95 % = [175.3618, 178.6382] · media = 177</p></div><div class="ap"><p class="apq">b</p><pre><code>t.test(d$Altura, mu = 170, alternative = &quot;greater&quot;)</code></pre><p class="res"><b>Resultado</b> t = 8.4793, df = 98, p-valor = 1.19·10⁻¹³</p><p class="concl"><b>Conclusión</b> Sí, la altura media supera 170 cm.</p></div></details></article><article class="ex sp" data-k="ind" data-id="s3-3" data-src="Simulacro 3 · P3"><header><span class="num">Problema 3</span><h3>Dos poblaciones independientes</h3><span class="file">pacientes.csv</span></header><p class="enun">a) IC al 90 % para el cociente de varianzas placebo/tratamiento. ¿Iguales? b) IC al 99 % para la diferencia de medias μp − μt. ¿Hay diferencia?</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>d &lt;- read.csv2(&quot;pacientes.csv&quot;)
 var.test(d$pacientes.placebo, d$pacientes.tratamiento, conf.level = 0.90)</code></pre><p class="res"><b>Resultado</b> IC 90 % = [0.7008, 1.3812]</p><p class="concl"><b>Conclusión</b> Iguales.</p></div><div class="ap"><p class="apq">b</p><pre><code>t.test(d$pacientes.placebo, d$pacientes.tratamiento, var.equal = TRUE, conf.level = 0.99)</code></pre><p class="res"><b>Resultado</b> IC 99 % = [2.2178, 3.2976]</p><p class="concl"><b>Conclusión</b> 0 ∉ IC: la concentración media es distinta (mayor con placebo).</p></div></details></article><article class="ex sp" data-k="par" data-id="s3-4" data-src="Simulacro 3 · P4"><header><span class="num">Problema 4</span><h3>Datos pareados</h3><span class="file">precision_multimetros.csv</span></header><p class="enun">a) ¿Hay evidencias, con α = 0.05, de que el firmware nuevo aumenta la lectura media en más de 0.03 V? b) IC al 95 % para la tensión media con el firmware nuevo; ¿podemos admitir 10.00 V?</p><details><summary>Ver solución</summary><div class="ap"><p class="apq">a</p><pre><code>d &lt;- read.csv2(&quot;precision_multimetros.csv&quot;)
 t.test(d$firmware_nuevo, d$firmware_antiguo, mu = 0.03, paired = TRUE, alternative = &quot;greater&quot;)</code></pre><p class="res"><b>Resultado</b> t = 2.3572, df = 39, p-valor = 0.01176</p><p class="concl"><b>Conclusión</b> Sí, aumenta más de 0.03 V.</p></div><div class="ap"><p class="apq">b</p><pre><code>t.test(d$firmware_nuevo, mu = 10)</code></pre><p class="res"><b>Resultado</b> IC 95 % = [9.97771, 10.00429] · p = 0.1786</p><p class="concl"><b>Conclusión</b> 10 ∈ IC: con el firmware nuevo sí podemos admitir 10.00 V.</p></div></details></article><article class="ex sp" data-k="prop" data-id="s3-5" data-src="Simulacro 3 · P5"><header><span class="num">Problema 5</span><h3>Dos proporciones</h3><span class="file">Arrests.csv</span></header><p class="enun">Con el fichero de arrestos: ¿es distinta la proporción de detenidos puestos en libertad (released = Yes) entre mujeres y hombres? α = 0.05. Da el IC al 95 % de la diferencia.</p><details><summary>Ver solución</summary><div class="ap"><pre><code>d &lt;- read.csv2(&quot;Arrests.csv&quot;)
 table(d$sex, d$released)    # Female: 380 de 443 · Male: 3954 de 4783
@@ -829,7 +928,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 .nota{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:baseline;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .empty{color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;margin:0}
 </style>
-<section class="band alt" id="aleatorio">
+<section class="band" id="aleatorio">
  <div class="wrap">
   <h2>Examen aleatorio</h2>
   <p class="lead">Saca 5 problemas al azar, uno de cada tipo (descriptiva, una población, dos independientes, pareadas y proporciones), de los 46 ejercicios y los 15 problemas de los simulacros. Hazlo con RStudio y sin mirar. Al terminar, puntúa cada problema: cada uno vale 2 puntos.</p>
@@ -856,7 +955,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 .bx span{font-size:13px;color:var(--mut)}
 @media(max-width:860px){.fc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="tarjetas">
+<section class="band alt" id="tarjetas">
  <div class="wrap">
   <h2>Tarjetas de memoria</h2>
   <p class="lead">Recordar sin mirar es lo que más fija. Lee la pregunta, responde en voz alta o en un papel y luego dale la vuelta. Si la fallas, vuelve dentro de 3 tarjetas; si la sabes, sube de caja y tarda más en salir.</p>
@@ -872,7 +971,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
  </div>
 </section>
 
-<section class="band alt" id="teoria">
+<section class="band" id="teoria">
  <div class="wrap">
   <h2>Preguntas de teoría</h2>
   <p class="lead">Lo que más se suele preguntar en los apartados de «razona la respuesta». Piensa la respuesta antes de abrir.</p>
@@ -896,7 +995,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
   </div>
  </div>
 </section>
-<footer><div class="wrap">Hecho con el material del Departamento de Matemática Aplicada II: Tema 4, Temas 6 y 7 (diapositivas IC-CH partes I y II y apéndice), Práctica ED, práctica de R, Boletín 4 y Boletín 6, y sus ficheros de datos.</div></footer>
+<footer><div class="wrap">Hecho con el material del Departamento de Matemática Aplicada II: Tema 4, Tema 6 (diapositivas IC-CH partes I y II y apéndice), hoja de comandos de la Prueba 3, Práctica ED, práctica de R, Boletín 4 y Boletín 6, y sus ficheros de datos.</div></footer>
 
 <script>
 {
@@ -905,11 +1004,11 @@ const S={par:'media',pob:'1',dat:'f',sig:'d',tip:'i',sig2:'d'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('m4dec')||'{}'))}catch(e){}
 const R={
  m1fd:{t:'t.test',code:'t.test(x, mu = mu0, alternative = "two.sided", conf.level = 0.95)',h:'H0: μ = μ0 (≤, ≥) · H1: μ ≠ μ0 (>, <)',ic:'x̄ ∓ t(α/2, n−1)·S/√n  (n ≥ 30: z(α/2))',tip:'Con n ≥ 30 no hace falta normalidad. Ejemplos: ozono, pilas, banco (mayo > 250).'},
- m1rd:{t:'A mano con pt y qt',code:'T0 <- (xm - mu0)/(S/sqrt(n))\npt(T0, df = n-1)                      # H1: <\npt(T0, df = n-1, lower.tail = FALSE)  # H1: >\n2*pt(-abs(T0), df = n-1)              # H1: ≠\nxm + c(-1,1)*qt(alfa/2, n-1, lower.tail = FALSE)*S/sqrt(n)',h:'H0: μ = μ0 · H1: μ ≠ μ0 (o unilateral)',ic:'x̄ ∓ t(α/2, n−1)·S/√n',tip:'Ejemplos de clase: vino (T0 = −2.4), jardín (T0 = 2.3238).'},
- m1c:{t:'A mano con pnorm y qnorm',code:'Z0 <- (xm - mu0)/(sigma/sqrt(n))\npnorm(Z0, lower.tail = FALSE)        # H1: >\n2*pnorm(-abs(Z0))                    # H1: ≠\nxm + c(-1,1)*qnorm(alfa/2, lower.tail = FALSE)*sigma/sqrt(n)',h:'H0: μ = μ0 · Z = (x̄ − μ0)/(σ/√n) ~ N(0,1)',ic:'x̄ ∓ z(α/2)·σ/√n',tip:'Boletín 6, ej. 7 (anillos) y ej. 8 (p = 0.0701).'},
+ m1rd:{t:'A mano con pt y qt',code:'T0 <- (xm - mu0)/(S/sqrt(n))\npt(T0, df = n-1)                      # H1: <\n1 - pt(T0, df = n-1)                  # H1: >\n2*pt(-abs(T0), df = n-1)              # H1: ≠\nxm + c(-1,1)*qt(1 - alfa/2, n-1)*S/sqrt(n)',h:'H0: μ = μ0 · H1: μ ≠ μ0 (o unilateral)',ic:'x̄ ∓ t(α/2, n−1)·S/√n',tip:'Ejemplos de clase: vino (T0 = −2.4), jardín (T0 = 2.3238).'},
+ m1c:{t:'A mano con pnorm y qnorm',code:'Z0 <- (xm - mu0)/(sigma/sqrt(n))\n1 - pnorm(Z0)                        # H1: >\n2*pnorm(-abs(Z0))                    # H1: ≠\nxm + c(-1,1)*qnorm(1 - alfa/2)*sigma/sqrt(n)',h:'H0: μ = μ0 · Z = (x̄ − μ0)/(σ/√n) ~ N(0,1)',ic:'x̄ ∓ z(α/2)·σ/√n',tip:'Boletín 6, ej. 7 (anillos) y ej. 8 (p = 0.0701).'},
  m2p:{t:'t.test pareado',code:'t.test(antes, despues, paired = TRUE, mu = 0,\n       alternative = "greater", conf.level = 0.95)',h:'D = X1 − X2 · H0: μD ≤ d0 · H1: μD > d0',ic:'D̄ ∓ t(α/2, n−1)·SD/√n',tip:'Antes/después, mismo aparato, mismos clientes. El orden x, y fija el signo de D.'},
  m2id:{t:'var.test y luego t.test',code:'var.test(x, y)            # p > α (1 ∈ IC) → iguales\nt.test(x, y, var.equal = TRUE, mu = 0,\n       alternative = "two.sided")',h:'H0: μ1 − μ2 = d0 · H1: μ1 − μ2 ≠ d0',ic:'x̄1 − x̄2 ∓ t(α/2, n1+n2−2)·Sp·√(1/n1 + 1/n2)',tip:'Si var.test rechaza igualdad, var.equal = FALSE (Welch). Ejemplos: ríos, precipitación, pacientes.'},
- m2ic:{t:'A mano con qnorm',code:'(x1m - x2m) + c(-1,1)*qnorm(alfa/2, lower.tail = FALSE)*\n              sqrt(s1^2/n1 + s2^2/n2)',h:'Z = (x̄1 − x̄2 − d0)/√(σ1²/n1 + σ2²/n2)',ic:'x̄1 − x̄2 ∓ z(α/2)·√(σ1²/n1 + σ2²/n2)',tip:'Ejemplo de los focos al 94 %: [6.30342, 25.6966].'},
+ m2ic:{t:'A mano con qnorm',code:'(x1m - x2m) + c(-1,1)*qnorm(1 - alfa/2)*\n              sqrt(s1^2/n1 + s2^2/n2)',h:'Z = (x̄1 − x̄2 − d0)/√(σ1²/n1 + σ2²/n2)',ic:'x̄1 − x̄2 ∓ z(α/2)·√(σ1²/n1 + σ2²/n2)',tip:'Ejemplo de los focos al 94 %: [6.30342, 25.6966].'},
  v1:{t:'sigma.test',code:'library(TeachingDemos)\nsigma.test(x, sigmasq = 81, alternative = "greater")\n# o sigma = 9',h:'H0: σ² ≤ σ0² · H1: σ² > σ0²',ic:'[(n−1)S²/χ²(α/2, n−1), (n−1)S²/χ²(1−α/2, n−1)]',tip:'Exige normalidad. Ejemplos: ozono estable (σ ≤ 9), Boletín 6 ej. 4.'},
  v2:{t:'var.test',code:'var.test(x, y, ratio = 1, alternative = "two.sided",\n         conf.level = 0.95)',h:'H0: σ1²/σ2² = 1 · H1: σ1²/σ2² ≠ 1',ic:'[S1²/S2² · 1/f(α/2, n1−1, n2−1), S1²/S2² · 1/f(1−α/2, n1−1, n2−1)]',tip:'1 ∈ IC → varianzas iguales. Ejemplos: granja, trabajadores (distintas).'},
  p1:{t:'prop.test (una)',code:'table(datos$Genero)          # cuenta los éxitos\nprop.test(x = 87, n = 99, p = 0.8, alternative = "less")',h:'H0: p ≥ p0 · H1: p < p0',ic:'p̂ ∓ z(α/2)·√(p̂(1−p̂)/n)',tip:'p por defecto es 0.5. R aplica corrección de continuidad.'},
@@ -1022,9 +1121,9 @@ function calc(){const tp=C('ctipo').value,x=+C('cx').value,sd=+C('cs').value,n=+
  if(!ok){['cst','cp','cic'].forEach(i=>C(i).textContent='—');C('cver').textContent='Rellena todos los datos (n ≥ 2, 0 < α < 1).';C('cver').style.color='var(--mut)';C('cred').textContent='';C('ccode').textContent='';C('cnote').textContent='';return}
  let st,p,lo,hi,stl,code,par=tp==='p'?'p':'μ',est;const L=Math.round((1-a)*1000)/10;
  if(tp==='t'){const se=sd/Math.sqrt(n),k=n-1;st=(x-m)/se;stl='T0 (t con '+k+' g.l.)';p=al==='two.sided'?2*Math.min(tcdf(st,k),1-tcdf(st,k)):al==='greater'?1-tcdf(st,k):tcdf(st,k);const q=tq(1-a/2,k);lo=x-q*se;hi=x+q*se;est='x̄ = '+x;
-  code=`xm <- ${x}; S <- ${sd}; n <- ${n}; mu0 <- ${m}\nT0 <- (xm - mu0)/(S/sqrt(n))\n`+(al==='two.sided'?'2*pt(-abs(T0), df = n-1)':al==='greater'?'pt(T0, df = n-1, lower.tail = FALSE)':'pt(T0, df = n-1)')+`\nxm + c(-1, 1)*qt(${a/2}, df = n-1, lower.tail = FALSE)*S/sqrt(n)   # IC ${L} %`}
+  code=`xm <- ${x}; S <- ${sd}; n <- ${n}; mu0 <- ${m}\nT0 <- (xm - mu0)/(S/sqrt(n))\n`+(al==='two.sided'?'2*pt(-abs(T0), df = n-1)':al==='greater'?'1 - pt(T0, df = n-1)':'pt(T0, df = n-1)')+`\nxm + c(-1, 1)*qt(${1-a/2}, df = n-1)*S/sqrt(n)   # IC ${L} %`}
  else if(tp==='z'){const se=sd/Math.sqrt(n);st=(x-m)/se;stl='Z0 (normal)';p=al==='two.sided'?2*Phi(-Math.abs(st)):al==='greater'?1-Phi(st):Phi(st);const q=zq(1-a/2);lo=x-q*se;hi=x+q*se;est='x̄ = '+x;
-  code=`xm <- ${x}; sigma <- ${sd}; n <- ${n}; mu0 <- ${m}\nZ0 <- (xm - mu0)/(sigma/sqrt(n))\n`+(al==='two.sided'?'2*pnorm(-abs(Z0))':al==='greater'?'pnorm(Z0, lower.tail = FALSE)':'pnorm(Z0)')+`\nxm + c(-1, 1)*qnorm(${a/2}, lower.tail = FALSE)*sigma/sqrt(n)   # IC ${L} %`}
+  code=`xm <- ${x}; sigma <- ${sd}; n <- ${n}; mu0 <- ${m}\nZ0 <- (xm - mu0)/(sigma/sqrt(n))\n`+(al==='two.sided'?'2*pnorm(-abs(Z0))':al==='greater'?'1 - pnorm(Z0)':'pnorm(Z0)')+`\nxm + c(-1, 1)*qnorm(${1-a/2})*sigma/sqrt(n)   # IC ${L} %`}
  else{const ph=x/n;st=(ph-m)/Math.sqrt(m*(1-m)/n);stl='Z0 (aprox. normal)';p=al==='two.sided'?2*Phi(-Math.abs(st)):al==='greater'?1-Phi(st):Phi(st);const q=zq(1-a/2),se=Math.sqrt(ph*(1-ph)/n);lo=Math.max(0,ph-q*se);hi=Math.min(1,ph+q*se);est='p̂ = '+fmt(ph);
   code=`prop.test(x = ${x}, n = ${n}, p = ${m}`+(al==='two.sided'?'':`, alternative = "${al}"`)+(a===.05?'':`, conf.level = ${1-a}`)+`)   # lo que harías en el examen`}
  C('cstl').textContent=stl;C('cst').textContent=fmt(st);C('cp').textContent=fmt(p);C('cicl').textContent='IC bilateral al '+L+' % para '+par;C('cic').textContent='['+fmt(lo,5)+', '+fmt(hi,5)+']';
@@ -1051,7 +1150,7 @@ C('agen').addEventListener('click',()=>{const box=C('ale');box.innerHTML='';C('a
 C('ale').addEventListener('click',ev=>{const b=ev.target.closest('.score .mb');if(!b)return;const d=b.parentElement;d.dataset.v=b.dataset.v;d.querySelectorAll('.mb').forEach(x=>x.setAttribute('aria-pressed',x===b));anota()});
 
 /* ---------- tarjetas ---------- */
-const FL=[{"q": "¿Qué significa un IC al 95 % para μ?", "a": "Que de cada 100 intervalos construidos con muestras distintas, unos 95 contienen el verdadero μ. No tiene sentido decir que «μ está en este intervalo con probabilidad 0.95»: μ es fijo."}, {"q": "¿Qué le pasa al intervalo si aumento el nivel de confianza? ¿Y si aumento n?", "a": "Más confianza → más ancho (menos preciso). Más tamaño muestral → más estrecho."}, {"q": "¿Qué es el error de tipo I? ¿Y el de tipo II?", "a": "Tipo I: rechazar H0 siendo cierta (probabilidad α, el nivel de significación). Tipo II: no rechazar H0 siendo falsa (probabilidad β). Con n fijo, si baja uno sube el otro."}, {"q": "¿Qué conclusión es fiable: rechazar H0 o aceptarla?", "a": "Rechazar H0 (aceptar H1) es fiable: el error α está controlado; es un resultado significativo. Aceptar H0 no es fiable porque β no está controlado; aumentar n puede ayudar."}, {"q": "Definición de p-valor", "a": "El nivel de significación más pequeño que lleva a rechazar H0. Se conoce después de tomar la muestra."}, {"q": "Regla de decisión con el p-valor", "a": "Si p ≤ α → se rechaza H0 (significativo). Si p > α → no se rechaza H0. En las diapositivas: «α < p-valor → se acepta H0; α ≥ p-valor → se rechaza H0»."}, {"q": "¿Cómo sé qué va en H0?", "a": "La condición que lleva el igual (=, ≤, ≥) va en H0; la que no lo lleva (≠, <, >) va en H1. En R, alternative describe H1."}, {"q": "¿Cuándo uso var.equal = TRUE?", "a": "Solo en dos poblaciones independientes, cuando var.test da p > α (o 1 ∈ IC del cociente). Si no, var.equal = FALSE (opción por defecto: Welch)."}, {"q": "¿Cuándo son pareadas las muestras?", "a": "Cuando se mide dos veces al mismo individuo (antes/después, mismo aparato con dos firmwares, mismo problema con dos programas). Se trabaja con D = X1 − X2 como si fuera una población: paired = TRUE."}, {"q": "¿Necesito normalidad si n ≥ 30?", "a": "No para la media: con n ≥ 30 la población puede ser cualquiera (se usa z con S). Con n < 30 hace falta normalidad y se usa la t de Student con n − 1 g.l. Para varianzas siempre hace falta normalidad."}, {"q": "Si 1 pertenece al IC del cociente de varianzas…", "a": "…no hay evidencias de que σ1² ≠ σ2²: asumimos varianzas iguales. Si 1 no está, asumimos que son distintas."}, {"q": "Si 0 pertenece al IC de μ1 − μ2…", "a": "…no hay evidencias de que las medias sean distintas: asumimos μ1 = μ2."}, {"q": "¿Qué devuelve qt(0.05, df = 24, lower.tail = FALSE)?", "a": "El punto crítico t(0.05, 24) = 1.710882, que deja 0.05 a su derecha. Los puntos críticos de clase dejan α a la derecha: P(T > t(α,k)) = α."}, {"q": "¿Qué es un dato atípico y cómo se ve?", "a": "Un valor a más de 1.5·IQR del cuartil más cercano. En el diagrama de caja queda fuera de los bigotes."}, {"q": "¿Por qué la varianza muestral divide entre n − 1?", "a": "Porque así se obtiene una mejor estimación de la varianza poblacional. R (var, sd) ya divide entre n − 1."}, {"q": "¿Qué medida de dispersión uso para comparar grupos con medias o unidades muy distintas?", "a": "El coeficiente de variación CV = S / |media|: no tiene unidades (ejemplo de los elefantes y los ratones)."}, {"q": "R: máximo del 10 % de valores más pequeños", "a": "quantile(x, 0.10)"}, {"q": "R: mínimo del 25 % que más pesa", "a": "quantile(x, 0.75) → percentil 100 − 25"}, {"q": "R: intervalo del 40 % central", "a": "quantile(x, c(0.30, 0.70))"}, {"q": "R: % de datos con valor ≤ a", "a": "mean(x <= a)*100  ·  o ecdf(x)(a)"}, {"q": "R: cuántos datos hay en (a, b]", "a": "sum(x > a & x <= b)"}, {"q": "R: media por grupos", "a": "tapply(x, grupo, mean)"}, {"q": "R: recodificar en bajo/medio/alto con cortes 120 y 200", "a": "cut(x, breaks = c(0, 120, 200, Inf), labels = c(\"bajo\",\"medio\",\"alto\"))"}, {"q": "R: contraste de una media, H1: μ > 31", "a": "t.test(x, mu = 31, alternative = \"greater\")"}, {"q": "R: ¿son iguales las varianzas de dos muestras?", "a": "var.test(x, y)  → si p > α, var.equal = TRUE"}, {"q": "R: antes/después, ¿ha bajado más de 10?", "a": "t.test(antes, despues, paired = TRUE, mu = 10, alternative = \"greater\")"}, {"q": "R: contraste de una varianza, H1: σ > 9", "a": "library(TeachingDemos); sigma.test(x, sigma = 9, alternative = \"greater\")"}, {"q": "R: 550 éxitos de 2000, H1: p < 0.3", "a": "prop.test(x = 550, n = 2000, p = 0.3, alternative = \"less\")"}, {"q": "R: comparar dos proporciones, 554/900 y 410/600", "a": "prop.test(x = c(554, 410), n = c(900, 600))"}, {"q": "R: p-valor a mano si H1: μ ≠ μ0 (T0, n)", "a": "2*pt(-abs(T0), df = n-1)"}, {"q": "R: z(α/2) para un IC al 95 %", "a": "qnorm(0.025, lower.tail = FALSE) = 1.959964"}, {"q": "Fórmula: IC para μ con σ desconocida y n < 30", "a": "x̄ ∓ t(α/2, n−1)·S/√n  (población normal)"}, {"q": "Fórmula: estadístico del contraste de una varianza", "a": "χ² = (n−1)S²/σ0², con n − 1 g.l."}, {"q": "Fórmula: IQR y límites de atípicos", "a": "IQR = Q3 − Q1 · atípico si < Q1 − 1.5·IQR o > Q3 + 1.5·IQR"}];
+const FL=[{"q": "¿Qué significa un IC al 95 % para μ?", "a": "Que de cada 100 intervalos construidos con muestras distintas, unos 95 contienen el verdadero μ. No tiene sentido decir que «μ está en este intervalo con probabilidad 0.95»: μ es fijo."}, {"q": "¿Qué le pasa al intervalo si aumento el nivel de confianza? ¿Y si aumento n?", "a": "Más confianza → más ancho (menos preciso). Más tamaño muestral → más estrecho."}, {"q": "¿Qué es el error de tipo I? ¿Y el de tipo II?", "a": "Tipo I: rechazar H0 siendo cierta (probabilidad α, el nivel de significación). Tipo II: no rechazar H0 siendo falsa (probabilidad β). Con n fijo, si baja uno sube el otro."}, {"q": "¿Qué conclusión es fiable: rechazar H0 o aceptarla?", "a": "Rechazar H0 (aceptar H1) es fiable: el error α está controlado; es un resultado significativo. Aceptar H0 no es fiable porque β no está controlado; aumentar n puede ayudar."}, {"q": "Definición de p-valor", "a": "El nivel de significación más pequeño que lleva a rechazar H0. Se conoce después de tomar la muestra."}, {"q": "Regla de decisión con el p-valor", "a": "Si p ≤ α → se rechaza H0 (significativo). Si p > α → no se rechaza H0. En las diapositivas: «α < p-valor → se acepta H0; α ≥ p-valor → se rechaza H0»."}, {"q": "¿Cómo sé qué va en H0?", "a": "La condición que lleva el igual (=, ≤, ≥) va en H0; la que no lo lleva (≠, <, >) va en H1. En R, alternative describe H1."}, {"q": "¿Cuándo uso var.equal = TRUE?", "a": "Solo en dos poblaciones independientes, cuando var.test da p > α (o 1 ∈ IC del cociente). Si no, var.equal = FALSE (opción por defecto: Welch)."}, {"q": "¿Cuándo son pareadas las muestras?", "a": "Cuando se mide dos veces al mismo individuo (antes/después, mismo aparato con dos firmwares, mismo problema con dos programas). Se trabaja con D = X1 − X2 como si fuera una población: paired = TRUE."}, {"q": "¿Necesito normalidad si n ≥ 30?", "a": "No para la media: con n ≥ 30 la población puede ser cualquiera (se usa z con S). Con n < 30 hace falta normalidad y se usa la t de Student con n − 1 g.l. Para varianzas siempre hace falta normalidad."}, {"q": "Si 1 pertenece al IC del cociente de varianzas…", "a": "…no hay evidencias de que σ1² ≠ σ2²: asumimos varianzas iguales. Si 1 no está, asumimos que son distintas."}, {"q": "Si 0 pertenece al IC de μ1 − μ2…", "a": "…no hay evidencias de que las medias sean distintas: asumimos μ1 = μ2."}, {"q": "¿Qué devuelve qt(0.05, df = 24, lower.tail = FALSE)?", "a": "El punto crítico t(0.05, 24) = 1.710882, que deja 0.05 a su derecha. Los puntos críticos de clase dejan α a la derecha: P(T > t(α,k)) = α."}, {"q": "¿Qué es un dato atípico y cómo se ve?", "a": "Un valor a más de 1.5·IQR del cuartil más cercano. En el diagrama de caja queda fuera de los bigotes."}, {"q": "¿Por qué la varianza muestral divide entre n − 1?", "a": "Porque así se obtiene una mejor estimación de la varianza poblacional. R (var, sd) ya divide entre n − 1."}, {"q": "¿Qué medida de dispersión uso para comparar grupos con medias o unidades muy distintas?", "a": "El coeficiente de variación CV = S / |media|: no tiene unidades (ejemplo de los elefantes y los ratones)."}, {"q": "R: máximo del 10 % de valores más pequeños", "a": "quantile(x, 0.10)"}, {"q": "R: mínimo del 25 % que más pesa", "a": "quantile(x, 0.75) → percentil 100 − 25"}, {"q": "R: intervalo del 40 % central", "a": "quantile(x, c(0.30, 0.70))"}, {"q": "R: % de datos con valor ≤ a", "a": "mean(x <= a)*100  ·  o ecdf(x)(a)"}, {"q": "R: cuántos datos hay en (a, b]", "a": "sum(x > a & x <= b)"}, {"q": "R: media por grupos", "a": "tapply(x, grupo, mean)"}, {"q": "R: recodificar en bajo/medio/alto con cortes 120 y 200", "a": "cut(x, breaks = c(0, 120, 200, Inf), labels = c(\"bajo\",\"medio\",\"alto\"))"}, {"q": "R: contraste de una media, H1: μ > 31", "a": "t.test(x, mu = 31, alternative = \"greater\")"}, {"q": "R: ¿son iguales las varianzas de dos muestras?", "a": "var.test(x, y)  → si p > α, var.equal = TRUE"}, {"q": "R: antes/después, ¿ha bajado más de 10?", "a": "t.test(antes, despues, paired = TRUE, mu = 10, alternative = \"greater\")"}, {"q": "R: contraste de una varianza, H1: σ > 9", "a": "library(TeachingDemos); sigma.test(x, sigmasq = 81, alternative = \"greater\")  (la hoja usa sigmasq: σ = 9 → 81)"}, {"q": "R: 550 éxitos de 2000, H1: p < 0.3", "a": "prop.test(x = 550, n = 2000, p = 0.3, alternative = \"less\")"}, {"q": "R: comparar dos proporciones, 554/900 y 410/600", "a": "prop.test(x = c(554, 410), n = c(900, 600))"}, {"q": "R: p-valor a mano si H1: μ ≠ μ0 (T0, n)", "a": "2*pt(-abs(T0), df = n-1)"}, {"q": "R: z(α/2) para un IC al 95 %", "a": "qnorm(0.025, lower.tail = FALSE) = 1.959964"}, {"q": "Fórmula: IC para μ con σ desconocida y n < 30", "a": "x̄ ∓ t(α/2, n−1)·S/√n  (población normal)"}, {"q": "Fórmula: estadístico del contraste de una varianza", "a": "χ² = (n−1)S²/σ0², con n − 1 g.l."}, {"q": "Fórmula: IQR y límites de atípicos", "a": "IQR = Q3 − Q1 · atípico si < Q1 − 1.5·IQR o > Q3 + 1.5·IQR"}];
 let fb=ls.get('m4fc',{});let queue=[];
 function fbuild(){queue=FL.map((_,i)=>i).sort((i,j)=>((fb[i]||0)-(fb[j]||0))||(Math.random()-.5))}
 function fpaint(){const c=[0,0,0];FL.forEach((_,i)=>c[fb[i]||0]++);C('b0').textContent=c[0];C('b1').textContent=c[1];C('b2').textContent=c[2];
@@ -1276,7 +1375,7 @@ const EXAM = ((ST, DATA) => {
     const madm = nice(ST.mean(x) + (R() * 4 - 2) * se, st);
     const load = `datos <- read.csv2("${m.f}")\nx <- datos$${m.r}`;
     const sols = [
-      ap(`a) IC al ${L(conf)} % para la media`, `${load}\nt.test(x${confR(conf)})$conf.int\nmean(x)`, `IC ${L(conf)} % = ${ci(ic.ci)} · media muestral = ${f7(ST.mean(x))}`,
+      ap(`a) IC al ${L(conf)} % para la media`, `${load}\nt.test(x${confR(conf)})`, `IC ${L(conf)} % = ${ci(ic.ci)} · media muestral = ${f7(ST.mean(x))}`,
         (madm >= ic.ci[0] && madm <= ic.ci[1]) ? `${madm} ∈ IC: podemos admitir que la media es ${madm} con un ${L(conf)} % de confianza.` : `${madm} ∉ IC: no podemos admitir que la media sea ${madm} con un ${L(conf)} % de confianza.`),
       ap(`b) Contraste con α = ${a}`, `# H0: mu ${nsym[alt]} ${m0}   H1: mu ${sym[alt]} ${m0}\nt.test(x, mu = ${m0}${altR(alt)})`, `t = ${f7(tt.stat)}, df = ${n - 1}, p-valor = ${fp(tt.p)}`,
         decide(tt.p, a) + ' ' + (rej(tt.p, a) ? `Hay evidencias de que ${mediaDe(m.w)} es ${alt === 'two.sided' ? 'distinta de' : alt === 'greater' ? 'mayor que' : 'menor que'} ${m0}.` : `No hay evidencias suficientes de que ${mediaDe(m.w)} sea ${alt === 'two.sided' ? 'distinta de' : alt === 'greater' ? 'mayor que' : 'menor que'} ${m0}.`)),
@@ -1287,7 +1386,7 @@ const EXAM = ((ST, DATA) => {
       const cr = alt === 'two.sided' ? `|T0| > ${f7(crit)}` : alt === 'greater' ? `T0 > ${f7(crit)}` : `T0 < −${f7(crit)}`;
       const inR = alt === 'two.sided' ? Math.abs(tt.stat) > crit : alt === 'greater' ? tt.stat > crit : tt.stat < -crit;
       c3 = ' c) Da el valor del estadístico y la región crítica. ¿En qué región cae?';
-      sols.push(ap('c) Estadístico y región crítica', `qt(${alt === 'two.sided' ? a / 2 : a}, df = ${n - 1}, lower.tail = FALSE)`, `T0 = ${f7(tt.stat)} · región crítica: ${cr}`, inR ? 'T0 cae en la región crítica: se rechaza H0 (coincide con el p-valor).' : 'T0 cae en la región de aceptación: no se rechaza H0.'));
+      sols.push(ap('c) Estadístico y región crítica', `qt(${alt === 'two.sided' ? 1 - a / 2 : 1 - a}, df = ${n - 1})   # punto crítico`, `T0 = ${f7(tt.stat)} · región crítica: ${cr}`, inR ? 'T0 cae en la región crítica: se rechaza H0 (coincide con el p-valor).' : 'T0 cae en la región de aceptación: no se rechaza H0.'));
     }
     const enun = `${m.ctx} a) Calcula un intervalo de confianza al ${L(conf)} % para ${mediaDe(m.w)}. ¿Se puede admitir que es ${madm}${m.u ? ' ' + m.u : ''}? b) Con α = ${a}: ${phrase1(alt, m.w, m0, m.u, claim)} Plantea el contraste, da el p-valor y concluye.${c3}${m.nor ? '' : ' (n es grande: no hace falta suponer normalidad.)'}`;
     return { k: 'Media de una población', f: m.f, e: enun, s: sols };
@@ -1301,8 +1400,8 @@ const EXAM = ((ST, DATA) => {
       const q = ST.qnorm(1 - (1 - conf) / 2), lo = xm - q * se, hi = xm + q * se;
       const enun = `${c.ctx} En una muestra de n = ${n} se obtiene x̄ = ${xm} ${c.u}. a) Calcula un IC al ${L(conf)} % para ${mediaDe(c.w)}. b) Con α = ${a}: ${phrase1(alt, c.w, c.mu, c.u, false)} Da el estadístico y el p-valor. c) ¿Es coherente la conclusión con el intervalo de a)?`;
       return { k: 'Media con σ conocida (sin fichero)', f: 'sin fichero', e: enun, s: [
-        ap(`a) IC al ${L(conf)} %: x̄ ∓ z(α/2)·σ/√n`, `xm <- ${xm}; sigma <- ${c.sig}; n <- ${n}\nxm + c(-1, 1)*qnorm(${Number(((1 - conf) / 2).toFixed(3))}, lower.tail = FALSE)*sigma/sqrt(n)`, `IC ${L(conf)} % = ${ci([lo, hi])}`, ''),
-        ap(`b) Contraste con α = ${a}`, `# H0: mu ${nsym[alt]} ${c.mu}   H1: mu ${sym[alt]} ${c.mu}\nZ0 <- (xm - ${c.mu})/(sigma/sqrt(n))\n${alt === 'two.sided' ? '2*pnorm(-abs(Z0))' : alt === 'greater' ? 'pnorm(Z0, lower.tail = FALSE)' : 'pnorm(Z0)'}`, `Z0 = ${f7(Z)} · p-valor = ${fp(p)}`, decide(p, a)),
+        ap(`a) IC al ${L(conf)} %: x̄ ∓ z(α/2)·σ/√n`, `xm <- ${xm}; sigma <- ${c.sig}; n <- ${n}\nxm + c(-1, 1)*qnorm(${Number((1 - (1 - conf) / 2).toFixed(4))})*sigma/sqrt(n)`, `IC ${L(conf)} % = ${ci([lo, hi])}`, ''),
+        ap(`b) Contraste con α = ${a}`, `# H0: mu ${nsym[alt]} ${c.mu}   H1: mu ${sym[alt]} ${c.mu}\nZ0 <- (xm - ${c.mu})/(sigma/sqrt(n))\n${alt === 'two.sided' ? '2*pnorm(-abs(Z0))' : alt === 'greater' ? '1 - pnorm(Z0)' : 'pnorm(Z0)'}`, `Z0 = ${f7(Z)} · p-valor = ${fp(p)}`, decide(p, a)),
         ap('c) Coherencia', '', '', alt === 'two.sided' && Math.abs(conf - (1 - a)) < 1e-9 ? ((c.mu >= lo && c.mu <= hi) === !rej(p, a) ? `Sí: ${c.mu} ${c.mu >= lo && c.mu <= hi ? '∈' : '∉'} IC y el contraste ${rej(p, a) ? 'rechaza' : 'no rechaza'} H0.` : 'Revisa los cálculos.') : `Solo son comparables directamente si el contraste es bilateral y el nivel de confianza es 1 − α (aquí ${alt === 'two.sided' ? 'confianza ' + L(conf) + ' % y α = ' + a : 'el contraste es unilateral'}). ${c.mu >= lo && c.mu <= hi ? c.mu + ' está dentro del IC.' : c.mu + ' queda fuera del IC.'}`)] };
     }
     const c = pick(CTX1), n = rint(c.n[0], c.n[1]), s = Number((c.s[0] + R() * (c.s[1] - c.s[0])).toFixed(c.dg + 1 > 3 ? 3 : c.dg + 1)), a = pick(AL), conf = pick(CONF), alt = pick(['two.sided', 'greater', 'less']);
@@ -1311,8 +1410,8 @@ const EXAM = ((ST, DATA) => {
     const q = ST.qt(1 - (1 - conf) / 2, k), lo = xm - q * se, hi = xm + q * se;
     const enun = `${c.ctx} Una muestra de n = ${n} da x̄ = ${xm} ${c.u} y S = ${s} ${c.u}. a) IC al ${L(conf)} % para ${mediaDe(c.w)}. b) Con α = ${a}: ${phrase1(alt, c.w, c.mu, c.u, alt === 'less' && R() < .5)} Estadístico, p-valor y conclusión.${n < 30 ? ' Supón normalidad.' : ''}`;
     return { k: 'Media sin fichero (x̄, S, n)', f: 'sin fichero', e: enun, s: [
-      ap(`a) IC al ${L(conf)} %: x̄ ∓ t(α/2, n−1)·S/√n`, `xm <- ${xm}; S <- ${s}; n <- ${n}\nxm + c(-1, 1)*qt(${Number(((1 - conf) / 2).toFixed(3))}, df = n-1, lower.tail = FALSE)*S/sqrt(n)`, `IC ${L(conf)} % = ${ci([lo, hi])}`, n >= 30 ? 'Con n ≥ 30 las diapositivas usan z(α/2); el resultado casi no cambia.' : ''),
-      ap(`b) Contraste con α = ${a}`, `# H0: mu ${nsym[alt]} ${c.mu}   H1: mu ${sym[alt]} ${c.mu}\nT0 <- (xm - ${c.mu})/(S/sqrt(n))\n${alt === 'two.sided' ? '2*pt(-abs(T0), df = n-1)' : alt === 'greater' ? 'pt(T0, df = n-1, lower.tail = FALSE)' : 'pt(T0, df = n-1)'}`, `T0 = ${f7(T)} (t con ${k} g.l.) · p-valor = ${fp(p)}`, decide(p, a))] };
+      ap(`a) IC al ${L(conf)} %: x̄ ∓ t(α/2, n−1)·S/√n`, `xm <- ${xm}; S <- ${s}; n <- ${n}\nxm + c(-1, 1)*qt(${Number((1 - (1 - conf) / 2).toFixed(4))}, df = n-1)*S/sqrt(n)`, `IC ${L(conf)} % = ${ci([lo, hi])}`, n >= 30 ? 'Con n ≥ 30 las diapositivas usan z(α/2); el resultado casi no cambia.' : ''),
+      ap(`b) Contraste con α = ${a}`, `# H0: mu ${nsym[alt]} ${c.mu}   H1: mu ${sym[alt]} ${c.mu}\nT0 <- (xm - ${c.mu})/(S/sqrt(n))\n${alt === 'two.sided' ? '2*pt(-abs(T0), df = n-1)' : alt === 'greater' ? '1 - pt(T0, df = n-1)' : 'pt(T0, df = n-1)'}`, `T0 = ${f7(T)} (t con ${k} g.l.) · p-valor = ${fp(p)}`, decide(p, a))] };
   }
   function var1() {
     const m = pick(V1), x = num(m.d, m.c), n = x.length, s2 = ST.vr(x), conf = pick(CONF), a = pick(AL), alt = pick(['two.sided', 'greater', 'less']);
@@ -1322,8 +1421,8 @@ const EXAM = ((ST, DATA) => {
     const word = alt === 'greater' ? `mayor que ${s0}` : alt === 'less' ? `menor que ${s0}` : `distinta de ${s0}`;
     const enun = `${m.ctx} a) Calcula un IC al ${L(conf)} % para la varianza ${de(m.w)} y otro para la desviación típica. b) Con α = ${a}, ¿hay evidencias de que la desviación típica es ${word}${m.u ? ' ' + m.u : ''}? Plantea el contraste y da el p-valor.`;
     return { k: 'Varianza de una población', f: m.f, e: enun, s: [
-      ap(`a) IC al ${L(conf)} % para σ² y σ`, `${load}\nr <- sigma.test(x${confR(conf)})\nr$conf.int; sqrt(r$conf.int); var(x)`, `IC σ² = ${ci(icr.ci)} · IC σ = ${ci(icr.ci.map(Math.sqrt))} · S² = ${f7(s2)}`, 'Se supone población normal (necesario para varianzas).'),
-      ap(`b) Contraste con α = ${a}`, `# H0: sigma ${nsym[alt]} ${s0}   H1: sigma ${sym[alt]} ${s0}\nsigma.test(x, sigma = ${s0}${altR(alt)})    # o sigmasq = ${f7(s0 * s0)}`, `X-squared = ${f7(t.stat)}, df = ${n - 1}, p-valor = ${fp(t.p)}`, decide(t.p, a) + (rej(t.p, a) ? ` La desviación típica es ${word}.` : ` No hay evidencias de que sea ${word}.`))] };
+      ap(`a) IC al ${L(conf)} % para σ² y σ`, `${load}\nsigma.test(x${confR(conf)})   # IC de σ: raíz de los extremos`, `IC σ² = ${ci(icr.ci)} · IC σ = ${ci(icr.ci.map(Math.sqrt))} · S² = ${f7(s2)}`, 'Se supone población normal (necesario para varianzas).'),
+      ap(`b) Contraste con α = ${a}`, `# H0: sigma ${nsym[alt]} ${s0}   H1: sigma ${sym[alt]} ${s0}\nsigma.test(x, sigmasq = ${f7(s0 * s0)}${altR(alt)})   # σ0 = ${s0} → σ0² = ${f7(s0 * s0)}`, `X-squared = ${f7(t.stat)}, df = ${n - 1}, p-valor = ${fp(t.p)}`, decide(t.p, a) + (rej(t.p, a) ? ` La desviación típica es ${word}.` : ` No hay evidencias de que sea ${word}.`))] };
   }
   function getInd(m) { if (m.g) return [where(m.d, m.v, m.g, m.a), where(m.d, m.v, m.g, m.b)]; return [num(m.d, m.a), num(m.d, m.b)]; }
   function ind() {
@@ -1341,7 +1440,7 @@ const EXAM = ((ST, DATA) => {
     const enun = `${m.ctx} a) IC al ${L(c1)} % para el cociente de varianzas. ¿Pueden suponerse iguales? b) IC al ${L(c2)} % para la diferencia de medias. c) Con α = ${a}: ${q} Contraste, p-valor y conclusión.`;
     return { k: 'Dos poblaciones independientes', f: m.f, e: enun, s: [
       ap(`a) Cociente de varianzas al ${L(c1)} %`, `${load}\nvar.test(x, y${confR(c1)})`, `F = ${f7(vt.stat)} · p-valor = ${fp(vt.p)} · IC ${L(c1)} % = ${ci(vt.ci)}`, eq ? '1 ∈ IC → varianzas iguales (var.equal = TRUE).' : '1 ∉ IC → varianzas distintas (var.equal = FALSE).'),
-      ap(`b) IC al ${L(c2)} % para μ1 − μ2`, `t.test(x, y, var.equal = ${ve}${confR(c2)})$conf.int`, `IC ${L(c2)} % = ${ci(ic.ci)} · medias: ${f7(ic.estimate[0])} y ${f7(ic.estimate[1])}`, ic.ci[0] <= 0 && ic.ci[1] >= 0 ? '0 ∈ IC: no hay evidencias de que las medias sean distintas.' : '0 ∉ IC: las medias son distintas.'),
+      ap(`b) IC al ${L(c2)} % para μ1 − μ2`, `t.test(x, y, var.equal = ${ve}${confR(c2)})`, `IC ${L(c2)} % = ${ci(ic.ci)} · medias: ${f7(ic.estimate[0])} y ${f7(ic.estimate[1])}`, ic.ci[0] <= 0 && ic.ci[1] >= 0 ? '0 ∈ IC: no hay evidencias de que las medias sean distintas.' : '0 ∉ IC: las medias son distintas.'),
       ap(`c) Contraste con α = ${a}`, `# H0: mu1 - mu2 ${nsym[alt]} ${d0}   H1: mu1 - mu2 ${sym[alt]} ${d0}\nt.test(x, y, var.equal = ${ve}${d0 ? ', mu = ' + d0 : ''}${altR(alt)})`, `t = ${f7(tt.stat)}, df = ${f7(tt.df)}, p-valor = ${fp(tt.p)}`, decide(tt.p, a))] };
   }
   function par() {
@@ -1369,7 +1468,7 @@ const EXAM = ((ST, DATA) => {
     const word = alt === 'greater' ? `mayor que ${p0}` : alt === 'less' ? `menor que ${p0}` : `distinta de ${p0}`;
     const enun = `${enun0} a) IC al ${L(conf)} % para la proporción de ${w}. b) Con α = ${a}, ¿hay evidencias de que esa proporción es ${word}? Contraste y p-valor.`;
     return { k: 'Una proporción', f, e: enun, s: [
-      ap(`a) IC al ${L(conf)} %`, `${code0}prop.test(x = ${x}, n = ${n}${confR(conf)})$conf.int`, `p̂ = ${f7(ph)} · IC ${L(conf)} % = ${ci(ic.ci)}`, 'prop.test aplica la corrección de continuidad; la fórmula p̂ ∓ z(α/2)·√(p̂(1−p̂)/n) da un intervalo parecido.'),
+      ap(`a) IC al ${L(conf)} %`, `${code0}prop.test(x = ${x}, n = ${n}${confR(conf)})`, `p̂ = ${f7(ph)} · IC ${L(conf)} % = ${ci(ic.ci)}`, 'prop.test aplica la corrección de continuidad; la fórmula p̂ ∓ z(α/2)·√(p̂(1−p̂)/n) da un intervalo parecido.'),
       ap(`b) Contraste con α = ${a}`, `# H0: p ${nsym[alt]} ${p0}   H1: p ${sym[alt]} ${p0}\nprop.test(x = ${x}, n = ${n}, p = ${p0}${altR(alt)})`, `X-squared = ${f7(t.stat)} · p-valor = ${fp(t.p)}`, decide(t.p, a))] };
   }
   function prop2() {
@@ -1476,7 +1575,7 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('a.jump');if(!a
  function paintHist(){G('ghist').innerHTML=hist.length?'Últimos exámenes: '+hist.slice(0,10).map(h=>`<button data-c="${H(h.c)}">${H(h.c)}</button>${h.n!=null?' ('+H(h.n)+')':''}`).join(' · '):''}
  function render(code){const mode=code[0],seed=parseInt(code.slice(1),10);const ex=EXAM.make(seed,mode);cur={code,ex};G('gcode').textContent=code;G('gnota').hidden=true;
   clearInterval(gtm);gtm=null;gsec=0;gshow();G('ggo').textContent='Empezar';
-  G('gex').innerHTML=ex.map((p,i)=>`<article class="ex"><header><span class="num">Problema ${i+1}</span><h3>${H(p.k.includes('Tema 4')?p.k:p.k+(/Media|Varianza|proporci/i.test(p.k)?' · Temas 6 y 7':' · Temas 6 y 7'))}</h3><span class="file">${H(p.f)}</span></header><p class="enun">${H(p.e).replace(/ ([a-g]\)) /g,'<br>$1 ')}</p><details><summary>Ver solución</summary>${p.s.map(a=>`<div class="ap"><p class="apq">${H(a.q)}</p>${a.code?`<pre><code>${H(a.code)}</code></pre>`:''}${a.res?`<p class="res"><b>Resultado</b> ${H(a.res)}</p>`:''}${a.concl?`<p class="concl"><b>Conclusión</b> ${H(a.concl)}</p>`:''}</div>`).join('')}</details><div class="score">Mi resultado: <button class="mb" data-v="2">Bien (2)</button><button class="mb" data-v="1">Regular (1)</button><button class="mb" data-v="0">Mal (0)</button></div></article>`).join('');
+  G('gex').innerHTML=ex.map((p,i)=>`<article class="ex"><header><span class="num">Problema ${i+1}</span><h3>${H(p.k.includes('Tema 4')?p.k:p.k+' · Tema 6')}</h3><span class="file">${H(p.f)}</span></header><p class="enun">${H(p.e).replace(/ ([a-g]\)) /g,'<br>$1 ')}</p><details><summary>Ver solución</summary>${p.s.map(a=>`<div class="ap"><p class="apq">${H(a.q)}</p>${a.code?`<pre><code>${H(a.code)}</code></pre>`:''}${a.res?`<p class="res"><b>Resultado</b> ${H(a.res)}</p>`:''}${a.concl?`<p class="concl"><b>Conclusión</b> ${H(a.concl)}</p>`:''}</div>`).join('')}</details><div class="score">Mi resultado: <button class="mb" data-v="2">Bien (2)</button><button class="mb" data-v="1">Regular (1)</button><button class="mb" data-v="0">Mal (0)</button></div></article>`).join('');
   const k=hist.findIndex(h=>h.c===code);if(k>=0)hist.splice(k,1);hist.unshift({c:code,n:null});saveH();paintHist();
   try{localStorage.setItem('m4gen',code)}catch(e){}}
  const newCode=()=>G('gmode').value+String(1+Math.floor(Math.random()*99999));
