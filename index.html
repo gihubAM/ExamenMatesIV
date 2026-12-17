@@ -74,7 +74,7 @@ th{color:var(--mut);font-weight:500}
   <div class="ttl">
    <div>
     <h1>Mates IV · parcial final</h1>
-    <p class="lead">Todo lo que ha dado el profesor en una página: teoría de los Temas 4, 6 y 7, la hoja de comandos que dan en el examen, los boletines resueltos con sus ficheros y un generador de exámenes ilimitados. El examen serán 5 problemas sacados de los boletines y se puede usar RStudio.</p>
+    <p class="lead">Todo lo que ha dado el profesor en una página: teoría de los Temas 4, 6 y 7, la hoja de comandos que dan en el examen, los boletines resueltos con sus ficheros y un generador de exámenes ilimitados. El examen son 4 problemas sacados de los boletines (uno facilito del Tema 4, dos del Tema 6 y uno del Tema 7) y se puede usar RStudio.</p>
    </div>
    <div class="chips"><span class="chip"><b>Tema 4</b> Estadística descriptiva</span><span class="chip"><b>Tema 6</b> Intervalos y contrastes</span><span class="chip"><b>Tema 7</b> Regresión lineal</span><span class="chip"><b>R</b> lm · t.test · var.test · prop.test</span></div>
   </div>
@@ -118,7 +118,7 @@ nav a:hover{background:var(--pan2)}
    <a href="#responder" style="--c:var(--red)"><b>Respuesta de 10</b><span>Una respuesta modelo y la lista de comprobación antes de entregar.</span></a>
    <a href="#calculadora" style="--c:var(--yel)"><b>Calculadora sin fichero</b><span>Con x̄, S o σ y n: estadístico, p-valor, IC y conclusión redactada.</span></a>
    <a href="#resueltos" style="--c:var(--teal)"><b>Tu progreso</b><span>Marca cada ejercicio como «Lo domino» o «Repasar» y filtra lo que te falta.</span></a>
-   <a href="#aleatorio" style="--c:var(--blue)"><b>Examen aleatorio</b><span>5 problemas al azar, uno de cada tipo, con reloj y nota sobre 10.</span></a>
+   <a href="#aleatorio" style="--c:var(--blue)"><b>Examen aleatorio</b><span>4 problemas al azar como el examen (Tema 4, dos del Tema 6 y Tema 7), con reloj y nota sobre 10.</span></a>
    <a href="#tarjetas" style="--c:#e08a3c"><b>Tarjetas de memoria</b><span>46 tarjetas de teoría y R; las que fallas vuelven antes.</span></a>
   </div>
  </div>
@@ -145,7 +145,7 @@ nav a:hover{background:var(--pan2)}
   <div class="gbar">
    <div class="gctl">
     <button class="opt gprim" id="gnew">Nuevo examen</button>
-    <select id="gmode" aria-label="Tipo de examen"><option value="E">Examen (1 Tema 4 + 2 Tema 6 + 2 Tema 7)</option><option value="R">Solo regresión, Tema 7 (3)</option><option value="C">Solo intervalos y contrastes (5)</option><option value="D">Solo descriptiva (3)</option></select>
+    <select id="gmode" aria-label="Tipo de examen"><option value="E">Examen real (1 Tema 4 + 2 Tema 6 + 1 Tema 7)</option><option value="R">Solo regresión, Tema 7 (3)</option><option value="C">Solo intervalos y contrastes (5)</option><option value="D">Solo descriptiva (3)</option></select>
     <input id="gcin" aria-label="Código de examen" placeholder="Código"><button class="opt" id="gload">Cargar</button>
    </div>
    <div class="clock"><span class="big" id="gclk">00:00</span><button class="opt" id="ggo">Empezar</button><button class="opt" id="gcopy">Copiar enunciados</button></div>
@@ -1031,8 +1031,8 @@ summary(modelo)</code></pre><p class="res"><b>Resultado</b> ŷ = 266.7022 + 0.62
 </style>
 <section class="band alt" id="simulacros">
  <div class="wrap">
-  <h2>Tres simulacros de 5 problemas</h2>
-  <p class="lead">Como el examen: el profesor pasa los boletines a una IA y le pide 5 problemas. Aquí cada problema es una variante de un ejercicio de clase sobre sus mismos ficheros (otros valores de μ0, α o del nivel de confianza). Todos los resultados están calculados.</p>
+  <h2>Tres simulacros de los Temas 4 y 6</h2>
+  <p class="lead">Práctica extra de 5 problemas de descriptiva e inferencia (no traen regresión; para el formato real del examen usa el generador). Aquí cada problema es una variante de un ejercicio de clase sobre sus mismos ficheros (otros valores de μ0, α o del nivel de confianza). Todos los resultados están calculados.</p>
   <div class="shd">
    <div class="opts" id="sb"><button class="opt" data-v="0" aria-pressed="true">Simulacro 1</button><button class="opt" data-v="1" aria-pressed="false">Simulacro 2</button><button class="opt" data-v="2" aria-pressed="false">Simulacro 3</button></div>
    <div class="clock"><span class="big" id="clk">00:00</span><button class="opt" id="go">Empezar</button><button class="opt" id="rs">Reiniciar</button></div>
@@ -1089,7 +1089,7 @@ footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px
 <section class="band" id="aleatorio">
  <div class="wrap">
   <h2>Examen aleatorio</h2>
-  <p class="lead">Saca 5 problemas al azar, uno de cada tipo (descriptiva, una población, dos independientes, pareadas y proporciones), de los 64 ejercicios y los 15 problemas de los simulacros. Hazlo con RStudio y sin mirar. Al terminar, puntúa cada problema: cada uno vale 2 puntos.</p>
+  <p class="lead">Saca 4 problemas al azar como en el examen (descriptiva, dos del Tema 6 y uno de regresión), de los 64 ejercicios y los 15 problemas de los simulacros. Hazlo con RStudio y sin mirar. Al terminar, puntúa cada problema: cada uno vale 2 puntos.</p>
   <div class="shd">
    <div class="opts"><button class="opt" id="agen">Generar examen</button></div>
    <div class="clock"><span class="big" id="aclk">00:00</span><button class="opt" id="ago">Empezar</button></div>
@@ -1298,11 +1298,11 @@ document.getElementById('cf').addEventListener('input',calc);document.getElement
 {const sv=ls.get('m4calc',null);sv?setCalc([sv.tp,sv.x,sv.s,sv.n,sv.m,sv.a,sv.al]):setCalc(PRE.vino)}
 
 /* ---------- examen aleatorio ---------- */
-const pool=[...document.querySelectorAll('#exs .ex[data-k]:not([data-k=""]), .sim .ex')];const kinds=['desc','m1',Math.random()<.5?'ind':'par','prop','reg'];
+const pool=[...document.querySelectorAll('#exs .ex[data-k]:not([data-k=""]), .sim .ex')];const kinds=['desc',Math.random()<.5?'m1':'prop',Math.random()<.5?'ind':'par','reg'];
 let asecs=0,atm=null;const aclk=C('aclk'),ago=C('ago');const ashow=()=>aclk.textContent=String(Math.floor(asecs/60)).padStart(2,'0')+':'+String(asecs%60).padStart(2,'0');
 ago.addEventListener('click',()=>{if(atm){clearInterval(atm);atm=null;ago.textContent='Seguir'}else{atm=setInterval(()=>{asecs++;ashow()},1000);ago.textContent='Pausar'}});
 function anota(){const sc=[...document.querySelectorAll('#ale .score')].map(d=>d.dataset.v);const done=sc.filter(v=>v!==undefined&&v!=='');if(done.length<sc.length){C('anota').hidden=true;return}
- const t=done.reduce((s2,v)=>s2+(+v),0);C('anota').hidden=false;C('anum').textContent=t+' / 10';C('atxt').textContent=(t>=9?'Sobresaliente. ':t>=7?'Notable: repasa los que marcaste regular o mal. ':t>=5?'Aprobado: vuelve a los tipos que fallaste. ':'Suspenso: repite los ejercicios resueltos de esos tipos. ')+'Tiempo: '+aclk.textContent}
+ const t=Math.round(100*done.reduce((s2,v)=>s2+(+v),0)/(2*kinds.length))/10;C('anota').hidden=false;C('anum').textContent=t+' / 10';C('atxt').textContent=(t>=9?'Sobresaliente. ':t>=7?'Notable: repasa los que marcaste regular o mal. ':t>=5?'Aprobado: vuelve a los tipos que fallaste. ':'Suspenso: repite los ejercicios resueltos de esos tipos. ')+'Tiempo: '+aclk.textContent}
 C('agen').addEventListener('click',()=>{const box=C('ale');box.innerHTML='';C('anota').hidden=true;clearInterval(atm);atm=null;asecs=0;ashow();ago.textContent='Empezar';
  kinds.forEach((k,i)=>{const opts=pool.filter(c=>c.dataset.k===k);const src=opts[Math.floor(Math.random()*opts.length)];const c=src.cloneNode(true);c.removeAttribute('id');c.hidden=false;c.removeAttribute('data-st');c.querySelector('details').open=false;c.querySelector('.num').textContent='Problema '+(i+1)+' · '+(src.dataset.src||src.querySelector('.num').textContent);
   const sc=document.createElement('div');sc.className='score';sc.innerHTML='Mi resultado: <button class="mb" data-v="2">Bien (2)</button><button class="mb" data-v="1">Regular (1)</button><button class="mb" data-v="0">Mal (0)</button>';c.appendChild(sc);box.appendChild(c)});
@@ -1675,7 +1675,7 @@ const EXAM = ((ST, DATA) => {
     { d: 'precipus', f: 'precip.csv', ctx: 'Precipitaciones medias en 70 ciudades de EE. UU.', vars: [['Precipitaciones', 'la precipitación', '']], box: true },
     { d: 'horas', f: 'Horasaparcamiento.csv', ctx: 'Horas que pasan 60 coches en un aparcamiento.', vars: [['horas', 'el tiempo', 'h']], cut: true, r1: true },
   ];
-  function desc() {
+  function desc(easy) {
     const D0 = pick(DESC), [vc, vw, vu] = pick(D0.vars), x = num(D0.d, vc), uu = vu ? ' ' + vu : '';
     const rx = D0.r1 ? `x <- datos[,1]` : `x <- datos$${vc}`;
     const items = [], sols = [], st = stepOf(ST.sd(x) / 2);
@@ -1683,7 +1683,8 @@ const EXAM = ((ST, DATA) => {
     const add = (q, s) => { items.push(q); sols.push(s); };
     const pool = shuffle(['basic', 'top', 'bottom', 'central', 'le', 'between', 'grp', 'sub', 'recode', 'disc', 'box', 'cv']).filter(t =>
       (t !== 'grp' && t !== 'sub' && t !== 'cv') || D0.grp).filter(t => t !== 'disc' || D0.disc).filter(t => t !== 'box' || D0.box);
-    const chosen = ['basic', ...pool.filter(t => t !== 'basic')].slice(0, 4);
+    const EASY = ['top', 'bottom', 'central', 'le', 'between', 'grp', 'sub'];
+    const chosen = ['basic', ...pool.filter(t => t !== 'basic' && (!easy || EASY.includes(t)))].slice(0, easy ? 3 : 4);
     for (const t of chosen) {
       const i = lab[items.length];
       if (t === 'basic') { const two = pick([['media', 'mean(x)', ST.mean(x)], ['mediana', 'median(x)', ST.quant(x, .5)]]); add(`${i}) ${two[0][0].toUpperCase() + two[0].slice(1)}, varianza y desviación típica ${de(vw)}.`, ap(i, `datos <- read.csv2("${D0.f}")\n${rx}\n${two[1]}; var(x); sd(x)`, `${two[0]} = ${f7(two[2])} · varianza = ${f7(ST.vr(x))} · S = ${f7(ST.sd(x))}`, '')); }
@@ -1804,8 +1805,7 @@ const EXAM = ((ST, DATA) => {
     if (mode === 'D') return [desc(), desc(), desc()];
     if (mode === 'R') return [reg(), reg(), reg()];
     const a1 = pick([media1, media1, media1Resumen, var1]), a2 = pick([ind, par, prop1, prop2]);
-    const r1 = reg(); let r2 = reg(); for (let i = 0; i < 5 && r2.f === r1.f; i++) r2 = reg();
-    return [desc(), a1(), a2(), r1, r2];
+    return [desc(true), a1(), a2(), reg()];
   }
   const make2 = (seed, mode) => JSON.parse(JSON.stringify(make(seed, mode)).replace(/p-valor = < 2\.2e-16/g, 'p-valor < 2.2e-16'));
   return { make: make2, f7, fp, H };
